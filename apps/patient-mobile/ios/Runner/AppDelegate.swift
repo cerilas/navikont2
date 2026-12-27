@@ -103,7 +103,18 @@ final class SystemBar: NSObject, FlutterPlatformView, UITabBarDelegate {
       title.adjustsFontSizeToFitWidth = true
       title.minimumScaleFactor = 0.8
       title.accessibilityTraits = .header
-      item.titleView = title
+      if a["branded"] as? Bool == true, let image = UIImage(named: "LaunchImage") {
+        let logo = UIImageView(image: image)
+        logo.isAccessibilityElement = false
+        logo.widthAnchor.constraint(equalToConstant: 28).isActive = true
+        logo.heightAnchor.constraint(equalToConstant: 28).isActive = true
+        let heading = UIStackView(arrangedSubviews: [logo, title])
+        heading.alignment = .center
+        heading.spacing = 8
+        item.titleView = heading
+      } else {
+        item.titleView = title
+      }
       let actions = (a["actions"] as? [[String: Any]] ?? []).enumerated().map { i, x in button(x, i) }
       item.rightBarButtonItems = actions.reversed()
       item.leftBarButtonItem = (a["back"] as? String).map { button(["label": $0, "symbol": "chevron.backward"], -1) }

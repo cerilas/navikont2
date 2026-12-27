@@ -63,9 +63,10 @@ typedef BarItem = ({String label, String symbol, IconData icon, IconData selecte
 typedef BarAction = ({String label, String symbol, IconData icon, VoidCallback onTap});
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold({super.key, required this.title, required this.body, this.actions = const [], this.tabs = const [], this.selected = 0, this.onTab});
+  const AppScaffold({super.key, required this.title, required this.body, this.branded = false, this.actions = const [], this.tabs = const [], this.selected = 0, this.onTab});
   final String title;
   final Widget body;
+  final bool branded;
   final List<BarAction> actions;
   final List<BarItem> tabs;
   final int selected;
@@ -75,8 +76,17 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final inset = MediaQuery.paddingOf(context);
     if (!isIos) {
+      final heading = Text(title, maxLines: 2);
       return Scaffold(
-        appBar: AppBar(title: Text(title, maxLines: 2), toolbarHeight: 64, actions: [for (final a in actions) IconButton(onPressed: a.onTap, tooltip: a.label, icon: Icon(a.icon)), const SizedBox(width: 4)]),
+        appBar: AppBar(
+          title: !branded ? heading : Row(mainAxisSize: MainAxisSize.min, children: [
+            Image.asset('assets/brand/navikont.png', width: 32, height: 32, excludeFromSemantics: true),
+            const SizedBox(width: 10),
+            Flexible(child: heading),
+          ]),
+          toolbarHeight: 64,
+          actions: [for (final a in actions) IconButton(onPressed: a.onTap, tooltip: a.label, icon: Icon(a.icon)), const SizedBox(width: 4)],
+        ),
         body: body,
         bottomNavigationBar: tabs.isEmpty ? null : NavigationBar(selectedIndex: selected, onDestinationSelected: onTab, destinations: [for (final t in tabs) NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selectedIcon), label: t.label)]),
       );
@@ -93,7 +103,7 @@ class AppScaffold extends StatelessWidget {
           child: SizedBox(
             height: 54 + inset.top,
             child: SystemBar(
-              params: {'title': title, if (canPop) 'back': 'Geri', 'actions': [for (final a in actions) {'label': a.label, 'symbol': a.symbol}]},
+              params: {'title': title, if (branded) 'branded': true, if (canPop) 'back': 'Geri', 'actions': [for (final a in actions) {'label': a.label, 'symbol': a.symbol}]},
               onTap: (i) => i < 0 ? Navigator.maybePop(context) : actions[i].onTap(),
             ),
           ),

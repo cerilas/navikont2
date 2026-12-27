@@ -28,7 +28,7 @@ class _Message extends StatelessWidget {
   final String text;
   final AppModel m;
   @override
-  Widget build(BuildContext context) => AppScaffold(title: 'Navikont',
+  Widget build(BuildContext context) => AppScaffold(title: 'Navikont', branded: true,
         body: PageBody(children: [
           Panel(title: title, cover: m.phase == Phase.noEpisode ? Scene.morning : null, children: [Text(text), ActionButton('Yeniden dene', m.refresh), OutlinedButton(onPressed: () => push(context, const SafetyInfoPage()), child: const Text('Yardım')), TextButton(onPressed: m.logout, child: const Text('Çıkış'))]),
         ]),
@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
-  Widget build(BuildContext context) => AppScaffold(title: 'Navikont',
+  Widget build(BuildContext context) => AppScaffold(title: 'Navikont', branded: true,
         body: PageBody(children: [
           Panel(title: 'Giriş', cover: Scene.coast, children: [
             Field('Kullanıcı adı', _user, credential: true, autofill: AutofillHints.username),
@@ -98,6 +98,7 @@ class _ShellState extends State<Shell> {
     final m = Model.of(context);
     return AppScaffold(
       title: _tabs[_tab].label,
+      branded: _tab == 0,
       actions: [
         (label: 'Yenile', symbol: 'arrow.clockwise', icon: Icons.refresh_rounded, onTap: m.refresh),
         (label: 'Çıkış', symbol: 'rectangle.portrait.and.arrow.right', icon: Icons.logout_rounded, onTap: () => _logout(m)),

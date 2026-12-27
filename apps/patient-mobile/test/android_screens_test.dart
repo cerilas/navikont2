@@ -30,6 +30,7 @@ void main() {
     addTearDown(t.view.reset);
     // Decoding uses real engine work, not the widget test's simulated frame clock.
     await t.pumpWidget(const MaterialApp(home: SizedBox()));
+    await t.runAsync(() => precacheImage(const AssetImage('assets/brand/navikont.png'), t.element(find.byType(ScaffoldMessenger))));
     for (final scene in [Scene.notebook, Scene.coast]) {
       await t.runAsync(() => precacheImage(AssetImage('assets/scenes/${scene.asset}.webp'), t.element(find.byType(ScaffoldMessenger))));
     }

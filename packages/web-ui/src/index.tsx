@@ -141,9 +141,20 @@ export function Shell({ surface, role, nav, children }: { surface: string; role:
     </Me.Provider>
   )
 }
-const Brand = ({ surface }: { surface: string }) => <span className="flex items-center gap-2.5 text-base font-semibold tracking-[-0.02em]">Navikont<span aria-hidden className="font-light" style={{ color: 'var(--gray-500)' }}>/</span><span className="font-normal text-muted-foreground">{surface}</span></span>
+function Brand({ surface, large = false }: { surface: string; large?: boolean }) {
+  const size = large ? 50 : 32
+  return (
+    <span className={large ? 'mb-7 flex items-center gap-3' : 'flex items-center gap-2'}>
+      <img src="/navikont.svg" alt="" width={size} height={size} className="shrink-0" />
+      <span className="flex flex-col">
+        <span className={`font-semibold tracking-[-0.045em] ${large ? 'text-[26px] leading-7' : 'text-base leading-5'}`}>Navikont</span>
+        <span className={`font-medium tracking-normal text-muted-foreground ${large ? 'text-sm leading-5' : 'text-xs leading-4'}`}>{surface}</span>
+      </span>
+    </span>
+  )
+}
 function Login({ surface, role, onDone }: { surface: string; role: string; onDone: () => void }) {
   const [u, setU] = useState(''), [c, setC] = useState(''), [err, setErr] = useState<string | null>(null), [busy, setBusy] = useState(false)
   const submit = async (e: FormEvent) => { e.preventDefault(); setBusy(true); setErr(null); try { await api.login(u.trim(), c, role); onDone() } catch (x) { setErr(errorText(x)) } finally { setBusy(false) } }
-  return <main className="grid min-h-svh place-items-center p-6"><form onSubmit={submit} className="w-full max-w-xs"><h1><Brand surface={surface} /></h1><Text label="Kullanıcı adı" value={u} onChange={setU} required /><Text label="Giriş kodu" type="password" value={c} onChange={setC} required />{err && <Notice tone="stop">{err}</Notice>}<Button className="mt-2 mb-4 h-10 w-full" disabled={busy}>{busy ? 'Giriş yapılıyor…' : 'Giriş yap'}</Button><small className="block leading-5">Test ortamı. Gerçek kimlik doğrulama henüz bağlanmadı.</small></form></main>
+  return <main className="grid min-h-svh place-items-center p-6"><form onSubmit={submit} className="w-full max-w-xs"><h1><Brand surface={surface} large /></h1><Text label="Kullanıcı adı" value={u} onChange={setU} required /><Text label="Giriş kodu" type="password" value={c} onChange={setC} required />{err && <Notice tone="stop">{err}</Notice>}<Button className="mt-2 mb-4 h-10 w-full" disabled={busy}>{busy ? 'Giriş yapılıyor…' : 'Giriş yap'}</Button><small className="block leading-5">Test ortamı. Gerçek kimlik doğrulama henüz bağlanmadı.</small></form></main>
 }
