@@ -1,0 +1,20 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "infra/railway/Dockerfile.web",
+    "watchPatterns": [
+      "apps/admin-web/**",
+      "packages/**",
+      "docs/spec/*.json",
+      "pnpm-lock.yaml",
+      "package.json",
+      "infra/**"
+    ]
+  },
+  "deploy": {
+    "startCommand": "node /web-server.mjs",
+    "healthcheckPath": "/health/live",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}

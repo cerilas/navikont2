@@ -1,0 +1,1179 @@
+{
+ "sourceSha256": "2897ee771dede39e9abc9e6a7580d2fbf7b98b82b853f39a101507fa8f9357df",
+ "rows": [
+  {
+   "sheetRow": 106,
+   "module": "M1 Gün 1 — Aşırı aktif mesane nedir?",
+   "field": "Başlık",
+   "revised": "Aşırı aktif mesane nedir?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 108,
+   "module": "M1 Gün 1 — Aşırı aktif mesane nedir?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "OAB’nin merkezindeki belirti ani sıkışma hissidir.",
+   "disposition": "preserve",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 109,
+   "module": "M1 Gün 1 — Aşırı aktif mesane nedir?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Aşırı aktif mesanede temel belirti, aniden gelen, güçlü ve ertelemesi zor olabilen idrar yapma isteğidir. Bu belirtiye ani sıkışma hissi — urgency denir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 110,
+   "module": "M1 Gün 1 — Aşırı aktif mesane nedir?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Ani sıkışma hissine gündüz sık idrara çıkma, gece idrar yapmak için uyanma ve ani sıkışmayla ilişkili idrar kaçırma eşlik edebilir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 113,
+   "module": "M1 Gün 1 — Belirtileri birbirinden ayıralım",
+   "field": "Başlık",
+   "revised": "Belirtileri birbirinden ayıralım",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 115,
+   "module": "M1 Gün 1 — Belirtileri birbirinden ayıralım",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bütün belirtiler her hastada bulunmaz ve aynı nedenden\nkaynaklanmayabilir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 116,
+   "module": "M1 Gün 1 — Belirtileri birbirinden ayıralım",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Ani sıkışma hissi; aniden gelen, güçlü ve ertelemesi zor olabilen idrar yapma isteğidir. Gündüz sıklığı, gün içinde beklediğinizden daha sık tuvalete gitme ihtiyacıdır. Noktüri, uyku döneminde idrar yapmak için uyanmanızdır. Ani sıkışmayla ilişkili kaçırma ise tuvalete ulaşamadan idrar kaçırılmasıdır.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 117,
+   "module": "M1 Gün 1 — Belirtileri birbirinden ayıralım",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Her idrar kaçırma OAB’ye bağlı değildir. Öksürme, hapşırma veya fziksel hareket sırasında oluşan kaçırma farklı bir belirti örüntüsüdür. Bazı kişilerde iki örüntü birlikte bulunabilir. Noktüri OAB’ye eşlik edebilir; fakat uyku, gece idrar üretimi, kullanılan ilaçlar veya başka sağlık durumlarıyla da ilişkili olabilir.",
+   "disposition": "preserve",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 120,
+   "module": "M1 Gün 1 — Bu belirtiler yaşamınızı nasıl etkileyeb",
+   "field": "Başlık",
+   "revised": "Bu belirtiler yaşamınızı nasıl etkileyebilir?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 122,
+   "module": "M1 Gün 1 — Bu belirtiler yaşamınızı nasıl etkileyeb",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Belirtilerin yaşamınızdaki etkisi klinik olarak önemlidir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 123,
+   "module": "M1 Gün 1 — Bu belirtiler yaşamınızı nasıl etkileyeb",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "OAB yalnızca tuvalete gitme sıklığıyla ilgili değildir. Uyku, çalışma, toplantılar, seyahat, egzersiz, sosyal etkinlikler, yakın ilişkiler veya tuvaletten uzak bir yerde rahat hissetme etkilenebilir.",
+   "disposition": "preserve",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 124,
+   "module": "M1 Gün 1 — Bu belirtiler yaşamınızı nasıl etkileyeb",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Sizi en çok zorlayan etki, tedavi hedeferinizin belirlenmesinde önemlidir. Bu belirtileri yaşayan tek kişi siz değilsiniz. Belirtileri konuşmak utanılacak bir durum değil, doğru değerlendirme ve tedavinin bir parçasıdır.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 139,
+   "module": "M1 Gün 1 — Mesane temel olarak nasıl çalışır?",
+   "field": "Başlık",
+   "revised": "Mesane temel olarak nasıl çalışır?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 141,
+   "module": "M1 Gün 1 — Mesane temel olarak nasıl çalışır?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Mesane ile beyin arasında sürekli bir iletişim vardır.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 142,
+   "module": "M1 Gün 1 — Mesane temel olarak nasıl çalışır?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Mesane, böbreklerden gelen idrarı bir süre depolar. Mesane doldukça beyninize sinyaller ulaşır. Uygun zamanda tuvalete gider ve mesanenizi boşaltırsınız.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 143,
+   "module": "M1 Gün 1 — Mesane temel olarak nasıl çalışır?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Mesanenin idrarı depolaması ve boşaltması, beyin ile mesane arasındaki iletişimle düzenlenir. Sıvı alımı, uyku, kullanılan ilaçlar ve diğer sağlık durumları işeme düzeninizi etkileyebilir. Bu nedenle Navikont herkes için geçerli tek bir günlük işeme sayısı veya mesanenin tutabileceği idrar miktarı belirtmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 147,
+   "module": "M1 Gün 1 — Mesanenizi anlamakla başlayalım",
+   "field": "Başlık",
+   "revised": "Mesanenizi anlamakla başlayalım",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 149,
+   "module": "M1 Gün 1 — Mesanenizi anlamakla başlayalım",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bugünün amacı: Önce doğru bilgiyi edinmek.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 150,
+   "module": "M1 Gün 1 — Mesanenizi anlamakla başlayalım",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Aşırı aktif mesane belirtileri günlük yaşamınızı zorlaştırabilir. İlk adım, belirtilerin ne anlama geldiğini doğru biçimde anlamaktır. Bu bölümde henüz bir egzersiz yapmanız veya işeme düzeninizi değiştirmeniz istenmeyecek.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 151,
+   "module": "M1 Gün 1 — Mesanenizi anlamakla başlayalım",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Bu modülde OAB’yi, davranışsal tedavinin nasıl ilerlediğini ve tedavide kimin hangi görevi üstlendiğini öğreneceksiniz. Aktif mesane günlüğü veya tedavi görevi bir sonraki aşamalarda başlayacaktır.",
+   "disposition": "preserve",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 228,
+   "module": "M1 Gün 2 — Davranışsal tedavi neden önerilir?",
+   "field": "Başlık",
+   "revised": "Davranışsal tedavi neden önerilir?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 230,
+   "module": "M1 Gün 2 — Davranışsal tedavi neden önerilir?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Tedavinin amacı sizin için anlamlı ve sürdürülebilir gelişmeyi\ndesteklemektir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 231,
+   "module": "M1 Gün 2 — Davranışsal tedavi neden önerilir?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Mesane eğitimi, aşırı aktif mesane için tedavi kılavuzlarında önerilen temel yöntemlerden biridir. Amaç, belirtilerinizle baş etmenizi kolaylaştırmak ve günlük yaşamınıza etkilerini azaltmaktır.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 232,
+   "module": "M1 Gün 2 — Davranışsal tedavi neden önerilir?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Tedavideki hedefleriniz; ani sıkışma hissiyle daha kontrollü baş etmek, sizin için uygun olduğunda sık tuvalete gitmeyi veya idrar kaçırmayı azaltmak ve günlük yaşamınızda kendinizi daha güvende hissetmek olabilir. Bunlar tedaviyle ulaşılması amaçlanan hedeflerdir; kesin sonuç garantisi değildir. Davranışsal tedavi, tek başına veya doktorunuzun uygun gördüğü başka tedavilerle birlikte uygulanabilir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 235,
+   "module": "M1 Gün 2 — Davranışsal tedavi nedir?",
+   "field": "Başlık",
+   "revised": "Davranışsal tedavi nedir?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 237,
+   "module": "M1 Gün 2 — Davranışsal tedavi nedir?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Tedavi; bilgi edinme, kayıt tutma, doktorunuzun planını öğrenme, beceri kazanma, uygulama ve değerlendirme adımlarını içerir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 238,
+   "module": "M1 Gün 2 — Davranışsal tedavi nedir?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Davranışsal tedavi, mesane belirtilerinizi ve işeme düzeninizi anlamanıza yardımcı olan planlı bir tedavi sürecidir. Bu süreçte doktorunuzun hazırladığı kişisel planı öğrenir, size uygun becerileri adım adım uygularsınız.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 239,
+   "module": "M1 Gün 2 — Davranışsal tedavi nedir?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Bu tedavi yalnızca bilgi edinmekten oluşmaz. Sizden idrarınızı mümkün olduğunca uzun süre tutmanız veya kendinizi zorlamanız beklenmez. Eğitim, başlangıç kayıtları, doktorunuzun hazırladığı kişisel plan, uygulama ve değerlendirme bu tedavinin parçalarıdır.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 245,
+   "module": "M1 Gün 2 — Davranışsal tedaviyi anlayalım",
+   "field": "Başlık",
+   "revised": "Davranışsal tedaviyi anlayalım",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 247,
+   "module": "M1 Gün 2 — Davranışsal tedaviyi anlayalım",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Davranışsal tedavi, doktorunuzun hazırladığı kişisel plana göre adım adım ilerleyen bir tedavi sürecidir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 248,
+   "module": "M1 Gün 2 — Davranışsal tedaviyi anlayalım",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Önceki bölümde aşırı aktif mesanenin temel belirtilerini öğrendiniz. Bu bölümde davranışsal tedavinin neden önerildiğini ve nasıl adım adım ilerlediğini öğreneceksiniz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 264,
+   "module": "M1 Gün 2 — Tedavi nasıl ilerler?",
+   "field": "Başlık",
+   "revised": "Tedavi nasıl ilerler?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 266,
+   "module": "M1 Gün 2 — Tedavi nasıl ilerler?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Önce değerlendir → sonra planla → sonra uygula. Önce doktorunuz sizi değerlendirir ve planınızı hazırlar. Ardından siz bu planı uygularsınız.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 267,
+   "module": "M1 Gün 2 — Tedavi nasıl ilerler?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Önce aşırı aktif mesaneyi ve tedavinin amacını öğrenirsiniz. Ardından işeme düzeninizi kaydedersiniz. Doktorunuz bu bilgileri değerlendirerek size özel bir başlangıç planı hazırlar. Uygun aşamada yeni becerileri öğrenir, güncel planınızı uygular ve deneyimlerinizi kaydedersiniz. Doktorunuzun değerlendirmesine göre planınıza devam edilir veya planınız değiştirilir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 268,
+   "module": "M1 Gün 2 — Tedavi nasıl ilerler?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Başlangıç kaydı tamamlanmadan ve klinisyen planı oluşturulmadan işeme aralığınızı değiştirmeniz veya fziksel bir teknik başlatmanız istenmez. Plan yalnız takvim ilerlediği için otomatik olarak değiştirilmez.",
+   "disposition": "preserve",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 273,
+   "module": "M1 Gün 2 — Tek bir plan herkese uygun değildir",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Farklı örüntüler ve hedefer farklı klinik planlar gerektirebilir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 274,
+   "module": "M1 Gün 2 — Tek bir plan herkese uygun değildir",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Aşırı aktif mesane belirtileri, yaşam koşulları ve öncelikler kişiden kişiye değişir. Doktorunuz tedavi planınızı; işeme düzeninizi, sizi en çok zorlayan belirtileri, günlük yaşamınızı, sağlık durumunuzu ve güvenliğinizi dikkate alarak hazırlar. Bu nedenle işeme hedefleri, sıvı alımıyla ilgili öneriler ve uygulanacak beceriler kişiye göre belirlenir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 275,
+   "module": "M1 Gün 2 — Tek bir plan herkese uygun değildir",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Gündüz ve gece için farklı planlar gerekebilir. Aşırı aktif mesane belirtileriyle birlikte, öksürme veya hapşırma sırasında idrar kaçırma gibi başka idrar yakınmalarınız da olabilir. Bu yakınmaların ayrıca değerlendirilmesi gerekebilir. Başka bir hastanın planına bakarak kendi tedavi planınızı değiştirmeyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 278,
+   "module": "M1 Gün 3 — Hangi durumda kime başvurmalısınız?",
+   "field": "Başlık",
+   "revised": "Hangi durumda kime başvurmalısınız?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 280,
+   "module": "M1 Gün 3 — Hangi durumda kime başvurmalısınız?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Uygulamanın kullanımıyla ilgili sorunlarda teknik desteğe başvurun.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 281,
+   "module": "M1 Gün 3 — Hangi durumda kime başvurmalısınız?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Uygulamaya giriş, şifre veya hesabınızı etkinleştirmeyle ilgili sorunlarda teknik desteğe başvurun. İçeriklerin açılmaması, ses veya videonun oynatılamaması ya da kayıt yapamamanız durumunda da teknik destekten yardım alın. Belirtileriniz, tedaviniz, verilen görevlerin sizin için güvenli olup olmadığı veya tedavi planınızda değişiklik yapılmasıyla ilgili sorularınızı doktorunuza iletin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 282,
+   "module": "M1 Gün 3 — Hangi durumda kime başvurmalısınız?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Teknik destek belirtilerinizi değerlendirmez ve tedavi önermez. Acil bir sağlık sorununuz olduğunu düşünüyorsanız uygulamadan veya teknik destekten yanıt beklemeyin. Bulunduğunuz yerdeki acil sağlık hizmetine başvurun.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 285,
+   "module": "M1 Gün 3 — Klinik ekibinizin rolü",
+   "field": "Başlık",
+   "revised": "Doktorunuzun rolü",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 287,
+   "module": "M1 Gün 3 — Klinik ekibinizin rolü",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Tedavi planınızı doktorunuz hazırlar ve gerektiğinde değiştirir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 288,
+   "module": "M1 Gün 3 — Klinik ekibinizin rolü",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Doktorunuz sizi değerlendirdi, aşırı aktif mesane tanısı koydu ve size Navikont dijital tedavisini önerdi. Siz de bu tedaviye başlamayı kabul ettiniz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 289,
+   "module": "M1 Gün 3 — Klinik ekibinizin rolü",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Bir sonraki modülde mesane günlüğünü nasıl tutacağınızı öğreneceksiniz. Programın ilerleyen aşamalarında doktorunuz bu kayıtları değerlendirerek size özel işeme planınızı hazırlayacak ve gerektiğinde düzenleyecektir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 320,
+   "module": "M1 Gün 3 — Navikont ne yapar, ne yapmaz?",
+   "field": "Başlık",
+   "revised": "Navikont ne yapar, ne yapmaz?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 322,
+   "module": "M1 Gün 3 — Navikont ne yapar, ne yapmaz?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Navikont, doktorunuzun başlattığı tedavi sürecinde size adım adım yol gösterir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 323,
+   "module": "M1 Gün 3 — Navikont ne yapar, ne yapmaz?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Navikont, aşırı aktif mesaneyi ve tedavinizin nasıl ilerleyeceğini anlamanıza yardımcı olur. Bu modülde uygulamayı tanır ve mesane günlüğü aşamasına hazırlanırsınız. Sonraki modüllerde kayıt tutmanız için size yol gösterir. Doktorunuz kişisel planınızı hazırladığında bu planı gösterir; planınızı takip etmeniz için bilgi ve hatırlatma desteği sağlar.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 324,
+   "module": "M1 Gün 3 — Navikont ne yapar, ne yapmaz?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Navikont tanı koymaz ve belirtilerinizin nedenini belirlemez. Sağlık riskinizi veya tedavinin başarı olasılığını gösteren bir puan hesaplamaz. Kişisel tedavi planınızı hazırlamaz; planınızı kendiliğinden ilerletmez, değiştirmez, durdurmaz veya yeniden başlatmaz. Eğitimlerde bir egzersizden ya da sıvı alımıyla ilgili bir öneriden söz edilmesi, onu hemen uygulamanız gerektiği anlamına gelmez. Uygulama aşamasında doktorunuzun sizin için hazırladığı güncel planı izleyin. Navikont acil sağlık hizmeti sunmaz ve gerekli doktor değerlendirmesinin yerini tutmaz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 340,
+   "module": "M1 Gün 3 — Tedavide kim, ne yapar?",
+   "field": "Başlık",
+   "revised": "Tedavide kim, ne yapar?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 342,
+   "module": "M1 Gün 3 — Tedavide kim, ne yapar?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Tedavi sürecinde sizin, doktorunuzun ve Navikont’un farklı görevleri vardır.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 343,
+   "module": "M1 Gün 3 — Tedavide kim, ne yapar?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Önceki bölümlerde aşırı aktif mesaneyi ve davranışsal tedavinin nasıl ilerlediğini öğrendiniz. Bu bölümde sizin, doktorunuzun ve Navikont’un görevlerini, ihtiyaç duyduğunuzda nereden yardım alabileceğinizi öğreneceksiniz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 344,
+   "module": "M1 Gün 3 — Tedavide kim, ne yapar?",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "|",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 350,
+   "module": "M1 Gün 3 — Tedavide sizin rolünüz",
+   "field": "Başlık",
+   "revised": "Tedavide sizin rolünüz",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 352,
+   "module": "M1 Gün 3 — Tedavide sizin rolünüz",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Sizin deneyiminiz ve sorularınız tedavinin önemli bir parçasıdır.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 353,
+   "module": "M1 Gün 3 — Tedavide sizin rolünüz",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu modülde eğitim içeriklerini takip ederek aşırı aktif mesaneyi ve tedavi sürecini öğrenirsiniz. Sonraki modüllerde hangi kayıtları nasıl tutacağınız ve size verilen planı nasıl uygulayacağınız açıklanacak. Bu aşamalarda kayıtlarınızı mümkün olduğunca doğru tutmanız, doktorunuzun hazırladığı güncel planı uygulamanız ve zorlandığınız noktaları bildirmeniz önemlidir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 354,
+   "module": "M1 Gün 3 — Tedavide sizin rolünüz",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "Bir içeriği anlamakta veya programı kullanmakta zorlanırsanız Sık Sorulan Sorular bölümüne bakabilirsiniz. Aradığınız yanıtı bulamazsanız “Yanıt bulamadım” seçeneğiyle Yardım bölümüne geçebilirsiniz. Burada uygulamanın kullanımıyla ilgili sorunlar için teknik destek bilgilerini, sağlıkla ilgili sorularınız için başvuracağınız sağlık kuruluşunun iletişim bilgilerini bulabilirsiniz.\nYeni veya sizi kaygılandıran bir belirti ortaya çıkarsa doğrudan Yardım bölümünde belirtilen sağlık kuruluşunun numarasını arayın. Acil bir sağlık sorununuz olduğunu düşünüyorsanız uygulamadan yanıt beklemeden acil sağlık hizmetine başvurun.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 369,
+   "module": "M2 Gün 4 — İnfografik ve Zaman Çizgisi",
+   "field": "Başlık",
+   "revised": "Mesane günlüğüne neleri kaydedeceksiniz?",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 371,
+   "module": "M2 Gün 4 — İnfografik ve Zaman Çizgisi",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Mesane günlüğünde hedefimiz aralıksız üç tam gün, yani 72 saat kayıt tutmanızdır. En az bir tam gün, yani 24 saatlik kayıt da tamamlanmış kabul edilir. Kayıt döneminiz boyunca gündüz ve ana uyku döneminizde aşağıdaki bilgileri kaydedin:\n• Her idrar yapışınızda saati, ölçtüğünüz idrar miktarını ve idrar yapma isteğinizin nasıl olduğunu belirtin. Miktarı ölçemediyseniz “Ölçülemedi”yi seçin.\n• İçtiğiniz sıvının saatini ve miktarını kaydedin; miktarı nasıl bildiğinizi belirtin. Sıvı türünü isterseniz ekleyin.\n• İdrar kaçırırsanız zamanı ve hemen öncesinde ani sıkışma olup olmadığını kaydedin. Miktar ve ne yaparken olduğu bilgisini isterseniz ekleyin.\n• Ana uyku döneminizin başlangıç ve bitiş saatlerini ayrı ayrı kaydedin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 489,
+   "module": "M2 Gün 5 — Eksik Veri ve Sonradan Giriş Senaryoları",
+   "field": "Başlık",
+   "revised": "Eksik veya sonradan eklenen kayıtlar",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 491,
+   "module": "M2 Gün 5 — Eksik Veri ve Sonradan Giriş Senaryoları",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "İdrar yaptığınız miktarı ölçemediyseniz “Ölçülemedi”yi seçin. Miktar tahmin etmeyin.\n\nBir olayı daha sonra kaydediyorsanız “Daha önce oldu”yu seçin ve olayın gerçekleştiği tarih ile hatırladığınız saati girin. Kayıt, sonradan eklenmiş olarak işaretlenir.\n\nSaati yalnızca yaklaşık hatırlıyorsanız “Saat yaklaşık” seçeneğini kullanın. Hatırlamıyorsanız “Hatırlamıyorum”u seçin.\n\nUyandığınızda uykuda idrar kaçırdığınızı fark ederseniz bunu kaydedin. Kaçırmanın saatini veya miktarını bilmiyorsanız ilgili alanda bunu belirtin.\n\nBir bilgiyi kaydedemediyseniz uygun eksik bilgi nedenini seçin. Eksik veya sonradan eklenen kayıtlar başarısız olduğunuz anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 502,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "Başlık",
+   "revised": "İdrar yapma isteği ve kaçırmayı kaydetme",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 504,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Günlükte, tuvalete gitmeden önce hissettiğiniz idrar yapma isteğini belirtirsiniz. Aşağıdaki seçenekler bu hissi kaydetmenize yardımcı olur. İdrar kaçırma olup olmadığını ayrıca kaydedersiniz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 505,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "0 İhtiyaç hissetmedim; başka bir nedenle gittim.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 506,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 3",
+   "revised": "1 Normal işeme isteği vardı; ani sıkışma yoktu.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 507,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 4",
+   "revised": "2 Ani sıkışma oldu, fakat tuvalete gitmeden önce geçti.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 508,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 5",
+   "revised": "3 Ani sıkışma sürdü; tuvalete yetiştim ve kaçırmadım.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 509,
+   "module": "M2 Gün 5 — Mesane Hissi ve Kaçırma Senaryo Kartları",
+   "field": "İçerik metni / html / metin 6",
+   "revised": "4 Ani sıkışma oldu ve tuvalete yetişmeden kaçırdım.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 530,
+   "module": "M2 Gün 6 — Canlı Günlük Arayüzü",
+   "field": "Yönerge / instructions",
+   "revised": "Ölçüm kabınız ve telefonunuz hazır olduğunda “Günlüğü başlat”ı seçin. Hedefimiz aralıksız üç tam gün, yani 72 saat kayıt tutmanızdır. En az bir tam gün, yani 24 saatlik günlük de tamamlanmış kabul edilir. Bu sürede her işemeyi, sıvı alımını ve idrar kaçırmayı kaydedin. Ana uyku döneminizin başlangıcını ve sonunu da ayrı ayrı işaretleyin.\n\nBir olay olduğunda “Hızlı kayıt ekle”yi seçin ve ilgili olayı kaydedin. Olayı sonradan ekliyorsanız “Daha önce oldu”yu seçip olayın zamanını belirtin. Ayrıntıları o anda giremiyorsanız daha sonra tamamlayabilirsiniz. İşenen miktarı ölçemediyseniz “Ölçülemedi”yi seçin; hatırlamadığınız bilgiyi tahmin etmeyin.\n\nBu sürede her zamanki davranışınızı sürdürün. Sıvı alımınızı veya tuvalete gitme alışkanlığınızı özellikle değiştirmeyin; klinisyeninizin mevcut ilaç ve sıvı talimatlarını izleyin.\n\n24 saatlik kayıt dönemini tamamladığınızda günlüğünüzü gözden geçirip gönderebilir veya 72 saate devam edebilirsiniz.",
+   "disposition": "change",
+   "flags": [
+    "LANGUAGE_REVIEW"
+   ]
+  },
+  {
+   "sheetRow": 543,
+   "module": "M2 Gün 6 — Hatırlatıcı Ayarları",
+   "field": "Yönerge / instructions",
+   "revised": "Günlük kayıtlarınızı gözden geçirmek için günde bir kez hatırlatma almak ister misiniz? İsterseniz size uygun bir saat seçin.\n\nBu hatırlatma yalnız kayıtlarınızı gözden geçirmeniz içindir; tuvalete gitme, işemeyi erteleme veya içtiğiniz sıvı miktarını değiştirme talimatı vermez.\n\nHatırlatmayı daha sonra kapatabilir veya saatini değiştirebilirsiniz. Hatırlatma istemiyorsanız günlük tutmaya devam edebilirsiniz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 557,
+   "module": "M3 Gün 7 — Bu plan size aittir",
+   "field": "Başlık",
+   "revised": "Bu plan size aittir",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 559,
+   "module": "M3 Gün 7 — Bu plan size aittir",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu kart, doktorunuzun sizin için hazırlayıp onayladığı güncel başlangıç planını gösterir. Planın size ait olduğunu ve karttaki doktor bilgilerini kontrol edin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 560,
+   "module": "M3 Gün 7 — Bu plan size aittir",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Yalnız “Güncel plan” olarak gösterilen sürümü esas alın. Doktorunuz planınızı değiştirirse yeni sürüm açıkça gösterilir; önceki sürüm artık uygulanacak plan olarak sunulmaz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 571,
+   "module": "M3 Gün 7 — Kişisel başlangıç planınız hazır",
+   "field": "Başlık",
+   "revised": "Kişisel başlangıç planınız hazır",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 573,
+   "module": "M3 Gün 7 — Kişisel başlangıç planınız hazır",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Doktorunuz başlangıç günlüğünüzü değerlendirdi ve size özel başlangıç planınızı oluşturup onayladı.\n\nBu bölümde planınızı adım adım inceleyeceksiniz. Şimdiki göreviniz planınızı anlamak ve sorularınızı bildirmektir. Bu aşamada işeme aralığınızı değiştirmeye veya ani sıkışma hissi için yeni bir teknik uygulamaya başlamanız beklenmiyor.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 586,
+   "module": "M3 Gün 7 — Planınız nasıl oluşturuldu?",
+   "field": "Başlık",
+   "revised": "Planınız nasıl oluşturuldu?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 588,
+   "module": "M3 Gün 7 — Planınız nasıl oluşturuldu?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Doktorunuz başlangıç günlüğünüzü, klinik değerlendirmenizi, hedeflerinizi ve yaşam koşullarınızı dikkate alarak kişisel planınızı oluşturdu ve onayladı.\n\nNavikont, doktorunuzun onayladığı planı ve varsa koşullu ilerleme takvimini gösterir. Kendi başına yeni bir işeme aralığı belirlemez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 591,
+   "module": "M3 Gün 7 — Sizin için önemli olan hedef",
+   "field": "Başlık",
+   "revised": "Sizin için önemli olan hedef",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 593,
+   "module": "M3 Gün 7 — Sizin için önemli olan hedef",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Başlangıç planınız, belirtilerinizin sizin için önemli olan günlük yaşam alanlarındaki etkisini azaltmayı amaçlayan tedavinin bir parçasıdır.\n\nBu kişisel hedefe belirli bir sürede ulaşılacağı garanti edilemez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 601,
+   "module": "M3 Gün 8 — Doğru yardım yolunu seçin",
+   "field": "Başlık",
+   "revised": "Doğru yardım yolunu seçin",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 603,
+   "module": "M3 Gün 8 — Doğru yardım yolunu seçin",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Teknik yardım: Uygulamaya giriş, plan ekranı, ses, altyazı, bildirim veya kayıtların eşitlenmesiyle ilgili sorunlar için teknik destek yolunu kullanın.\n\nPlanla ilgili klinik soru: İşeme aralığını anlamadıysanız, planınız günlük yaşamınıza uymuyorsa, başka bir doktor talimatıyla çelişiyorsa veya değişiklik istiyorsanız doktorunuza ya da doktorunuzun görevlendirdiği sağlık profesyoneline soru gönderin.\n\nKlinik/ivedi yardım: İdrarda görünür kan, yeni başlayan belirgin ağrı veya yanma, ateşle birlikte idrar yolu yakınması, idrar yapamama, yeni boşaltma güçlüğü, ani olağan dışı kötüleşme veya yeni nörolojik belirti varsa klinik/ivedi yardım bilgilerini açın ve belirtilen yardım yolunu gecikmeden kullanın. Acil bir sağlık sorununuz olduğunu düşünüyorsanız uygulamadan yanıt beklemeden acil sağlık hizmetine başvurun.\n\nNavikont tanı koymaz.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 616,
+   "module": "M3 Gün 8 — Plan değişikliği doktorunuzun görevidir",
+   "field": "Başlık",
+   "revised": "Plan değişikliği doktorunuzun görevidir",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 618,
+   "module": "M3 Gün 8 — Plan değişikliği doktorunuzun görevidir",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "İşeme aralığınızı ve varsa ilerleme takviminizi doktorunuz belirler. Sonraki basamağa yalnız onaylı planınızdaki koşullar sağlandığında geçin.\n\nPlan dışında süre artırmayın veya azaltmayın. Mevcut aralık da zor geliyorsa kendinizi beklemeye zorlamayın; klinik yardım yolunu kullanın. Yeni ağrı, idrar yapmada güçlük veya başka kaygı verici bir belirti varsa beklemeyi bırakıp uygun yardım yolunu izleyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 621,
+   "module": "M3 Gün 8 — Planınızdaki bilgiler ne anlama geliyor?",
+   "field": "Başlık",
+   "revised": "Planınızdaki bilgiler ne anlama geliyor?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 623,
+   "module": "M3 Gün 8 — Planınızdaki bilgiler ne anlama geliyor?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Başlangıç aralığı: Doktorunuzun ilk uygulama için belirlediği süredir.\nGüncel aralık: Bu dönemde uygulayacağınız süredir.\nKişisel hedef: Doktorunuzla belirlenen, zaman içinde ulaşılması amaçlanan aralıktır; kesin sonuç sözü değildir.\nİlerleme takvimi: Varsa, sonraki basamaklar ve geçiş koşullarıdır.\nKlinik gözden geçirme: Doktorunuzun planı ve deneyiminizi değerlendireceği zamandır. Tarih tek başına süre artışı değildir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 626,
+   "module": "M3 Gün 8 — Şimdiki göreviniz planınızı anlamak",
+   "field": "Başlık",
+   "revised": "Şimdiki göreviniz planınızı anlamak",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 628,
+   "module": "M3 Gün 8 — Şimdiki göreviniz planınızı anlamak",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu modülde planınızı inceleyin ve anlamadığınız noktaları bildirin. Planı günlük yaşamda nasıl uygulayacağınızı ve ani sıkışma hissiyle nasıl baş edeceğinizi bir sonraki modülde öğreneceksiniz.\n\nBu aşamada işeme aralığınızı değiştirmeyin. Yeni bir sıkışmayla baş etme tekniğine veya pelvik taban egzersizine başlamayın; ilaç kullanımınızı ya da sıvı tüketim düzeninizi değiştirmeyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 636,
+   "module": "M4 Gün 9 — Ani sıkışma hissini tanıyın",
+   "field": "Başlık",
+   "revised": "Ani sıkışma hissini tanıyın",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 638,
+   "module": "M4 Gün 9 — Ani sıkışma hissini tanıyın",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Sıkışma hissi ile idrar kaçırma aynı şey değildir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 639,
+   "module": "M4 Gün 9 — Ani sıkışma hissini tanıyın",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Ani sıkışma hissi, aniden başlayabilen, güçlü hissedilebilen ve ertelemesi zor olabilen idrar yapma isteğidir. Bu hisse idrar kaçırma eşlik edebilir; ancak her sıkışmada idrar kaçırma olmaz.\n\nBu his kişiden kişiye ve aynı kişide farklı zamanlarda değişebilir. Navikont bu ekranda belirtilerinizin nedenini belirlemez veya yeniden tanı koymaz. Yeni, beklenmeyen ya da sizi kaygılandıran bir belirti varsa klinik yardım yolunu kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 642,
+   "module": "M4 Gün 9 — Bu modülde ne öğreneceksiniz?",
+   "field": "Başlık",
+   "revised": "Bu modülde hangi beceriyi edineceksiniz?",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 644,
+   "module": "M4 Gün 9 — Bu modülde ne öğreneceksiniz?",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu modül planınızı değiştirmez; ani sıkışmayla baş etme becerisi edinmenize yardımcı olur.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 645,
+   "module": "M4 Gün 9 — Bu modülde ne öğreneceksiniz?",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu bölümde ani sıkışma hissi ortaya çıktığında kullanabileceğiniz güvenli beceri adımlarını öğrenecek ve gerçek bir sıkışma oluşturmadan prova edeceksiniz.\n\nDoktorunuzun güncel planı geçerlidir. Bu eğitim işeme aralığınızı değiştirmez. Navikont kendi başına yeni bir işeme aralığına karar vermez.\n\nBu modülün amacı, adımları anlamanız ve güvenli bir provada uygulayabilmenizdir. Modülü tamamlamanız, belirtilerinizin düzeldiği anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 658,
+   "module": "M4 Gün 9 — Sıkışma hissi değişebilir",
+   "field": "Başlık",
+   "revised": "Sıkışma hissi değişebilir",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 660,
+   "module": "M4 Gün 9 — Sıkışma hissi değişebilir",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Dalga yalnızca bir benzetmedir. Sıkışma hissinin her seferinde aynı şekilde veya aynı sürede geçeceği anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 661,
+   "module": "M4 Gün 9 — Sıkışma hissi değişebilir",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Ani sıkışma hissi güçlenip hafifleyebilir. Bunu bir dalgaya benzetmek, acele etmeden öğrendiğiniz adımları uygulamanıza yardımcı olabilir.\n\nHissin kısa sürede azalması mümkün olsa da bu süre kişiden kişiye ve her olayda değişebilir. Bu eğitimde geri sayım yoktur; sıkışmayı belirli bir sürede azaltmanız beklenmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 675,
+   "module": "M4 Gün 10 — Bedeninizi gevşetin",
+   "field": "Başlık",
+   "revised": "Bedeninizi gevşetin",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 677,
+   "module": "M4 Gün 10 — Bedeninizi gevşetin",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Amaç zorla derin nefes almak değil, acele ve gerginliği azaltan rahat bir ritim bulmaktır.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 678,
+   "module": "M4 Gün 10 — Bedeninizi gevşetin",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bedeninizdeki gereksiz gerginliği bırakın. Özellikle karın bölgenizi sıkmamaya çalışın. Rahat ve yavaş bir nefese odaklanın.\n\nNefesinizi tutmayın; hızlı ve art arda derin nefes almaya çalışmayın. Baş dönmesi, rahatsızlık veya nefes darlığı hissederseniz provayı durdurun.\n\nBu adım, mesane kasılmalarının mutlaka duracağı anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 681,
+   "module": "M4 Gün 10 — İlk adım: durun ve güvenli kalın",
+   "field": "Başlık",
+   "revised": "İlk adım: durun ve güvenli kalın",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 683,
+   "module": "M4 Gün 10 — İlk adım: durun ve güvenli kalın",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Önce durup güvenli bir pozisyon alın. Ardından öğrendiğiniz adımları sırayla uygulayın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 684,
+   "module": "M4 Gün 10 — İlk adım: durun ve güvenli kalın",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Ani sıkışma hissi geldiğinde önce durun. Mümkünse güvenli biçimde oturun veya bulunduğunuz yerde sabit kalın. Tuvalete doğru acele etmeyin.\n\nZaten oturuyorsanız oturmaya devam edebilirsiniz. Ayakta kalmanız gerekiyorsa dengenizi koruyabileceğiniz bir destek kullanın.\n\nDüşme riski, baş dönmesi veya güvenli hareket etmenizi engelleyen bir durum varsa tekniği uygulamak için kendinizi zorlamayın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 697,
+   "module": "M4 Gün 10 — Size öğretilmiş kas becerisi",
+   "field": "Başlık",
+   "revised": "Size öğretilmiş kas becerisi",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 699,
+   "module": "M4 Gün 10 — Size öğretilmiş kas becerisi",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Yalnız size öğretilen ve doktorunuzun sizin için etkinleştirdiği pelvik taban kası becerisini uygulayın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 700,
+   "module": "M4 Gün 10 — Size öğretilmiş kas becerisi",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu adımı yalnız doktorunuz sizin için etkinleştirdiyse ve pelvik taban kaslarınızı doğru kasabildiğiniz doğrulandıysa uygulayın.\n\nSize öğretilen biçimde 5–8 hızlı ve kısa pelvik taban kası kasılması yapın. Kasılırken karnınızı sıkmayın ve nefesinizi tutmayın.\n\nAğrı, belirgin rahatsızlık veya kasılmayı doğru yaptığınızdan emin olamama durumunda bırakın ve doktorunuza danışın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 714,
+   "module": "M4 Gün 11 — Dikkatinizi kısa süre başka bir odağa yö",
+   "field": "Başlık",
+   "revised": "Dikkatinizi kısa süre başka bir odağa yöneltin",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 716,
+   "module": "M4 Gün 11 — Dikkatinizi kısa süre başka bir odağa yö",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Tek bir doğru dikkat yöntemi yoktur; size kolay ve güvenli gelen seçeneği kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 717,
+   "module": "M4 Gün 11 — Dikkatinizi kısa süre başka bir odağa yö",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Kısa bir dikkat görevi seçin. Çevrenizde bir nesneye odaklanabilir, basit bir liste düşünebilir veya size kolay gelen kısa bir sayma görevi kullanabilirsiniz.\n\nAmaç, belirtilerinizi yok saymadan dikkatinizi kısa süre başka bir odağa yöneltip öğrendiğiniz adımları acele etmeden sürdürmektir. Saymak zor geliyorsa sayısal olmayan bir seçenek kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 736,
+   "module": "M4 Gün 11 — Size uygun bir baş etme cümlesi",
+   "field": "Başlık",
+   "revised": "Size uygun bir baş etme cümlesi",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 738,
+   "module": "M4 Gün 11 — Size uygun bir baş etme cümlesi",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu cümle bir zorunluluk veya irade testi değildir.",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 739,
+   "module": "M4 Gün 11 — Size uygun bir baş etme cümlesi",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Size doğal geliyorsa şu cümleyi kullanabilirsiniz:\n\n“Şu anda durup öğrendiğim adımları uygulayabilirim.”\n\nBu cümle size yardımcı olmuyorsa kullanmanız gerekmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 753,
+   "module": "M4 Gün 12 — Hissi yeniden değerlendirin",
+   "field": "Başlık",
+   "revised": "Hissi yeniden değerlendirin",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 755,
+   "module": "M4 Gün 12 — Hissi yeniden değerlendirin",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Amaç kendinizi sınamak değil, güvenli bir sonraki adımı seçmektir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 756,
+   "module": "M4 Gün 12 — Hissi yeniden değerlendirin",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Öğrendiğiniz adımları uyguladıktan sonra sıkışma hissinin azalıp azalmadığına bakın. Hissin hemen veya tamamen kaybolması gerekmez.\n\nSıkışma hâlâ güçlüyse ve kendinizi güvende hissediyorsanız öğrendiğiniz adımları bir kez kısa biçimde tekrarlayabilirsiniz. Ağrı, dengesizlik, yeni bir belirti veya kaygı varsa tekniği sürdürmek yerine yardım yolunu kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 759,
+   "module": "M4 Gün 12 — Kontrollü hareket edin ve planınızı izle",
+   "field": "Başlık",
+   "revised": "Kontrollü hareket edin ve planınızı izleyin",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 761,
+   "module": "M4 Gün 12 — Kontrollü hareket edin ve planınızı izle",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu bölüm, tuvalete gidip gitmemeniz konusunda otomatik karar vermez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 762,
+   "module": "M4 Gün 12 — Kontrollü hareket edin ve planınızı izle",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Sıkışma azaldığında ve hareket etmek güvenliyse normal ve kontrollü bir hızla ilerleyin. Sonraki adımda doktorunuzun güncel planını izleyin.\n\nPlanınız tuvalete gitmenize izin veriyorsa kontrollü biçimde tuvalete ilerleyin. Planınız başka bir davranış tanımlıyorsa onu izleyin. Planınızı kendi başınıza değiştirmeyin.\n\nPlanınız güncel değilse, askıya alınmışsa veya görünmüyorsa klinik ekibinizden yardım isteyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 775,
+   "module": "M4 Gün 12 — Ne zaman durmalı ve yardım istemelisiniz",
+   "field": "Başlık",
+   "revised": "Ne zaman durmalı ve yardım istemelisiniz?",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 777,
+   "module": "M4 Gün 12 — Ne zaman durmalı ve yardım istemelisiniz",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Uygulama tanı koymaz veya güvende olduğunuzu doğrulamaz; yardım yollarını gösterir.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 778,
+   "module": "M4 Gün 12 — Ne zaman durmalı ve yardım istemelisiniz",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Ağrı, belirgin baş dönmesi, düşme riski, yeni başlayan idrar yapma güçlüğü, idrar yapamama, idrarda görünür kan, ateşle birlikte idrar yolu yakınması veya sizi kaygılandıran başka yeni bir durum varsa tekniği sürdürmeyin.\n\nTeknik destek: Uygulamanın çalışmasıyla ilgili sorunlar içindir.\n\nKlinik ekip: Belirti, tedavi veya planla ilgili sorularınız için klinik ekibinizle iletişime geçin.\n\nAcil yardım: Acil bir sağlık sorununuz olduğunu düşünüyorsanız uygulamadan yanıt beklemeden yerel acil sağlık hizmetine başvurun.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 808,
+   "module": "M4 Gün 13 — Şimdi güvenli prova",
+   "field": "Başlık",
+   "revised": "Şimdi güvenli prova",
+   "disposition": "preserve",
+   "flags": []
+  },
+  {
+   "sheetRow": 810,
+   "module": "M4 Gün 13 — Şimdi güvenli prova",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu prova, öğrendiğiniz sırayı uygulamak içindir; tedavinin sonucunu ölçmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 811,
+   "module": "M4 Gün 13 — Şimdi güvenli prova",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Birazdan gerçek bir sıkışma hissi oluşturmadan öğrendiğiniz sırayı uygulayacaksınız. Mesanenizi doldurmanız, sıvı alımınızı değiştirmeniz veya idrar yapmayı zorla geciktirmeniz istenmeyecek.\n\nYanlış bir seçim yaparsanız kısa bir açıklama görecek ve yeniden deneyebileceksiniz. Güvenli uygulama veya doktorunuzun planı konusunda belirsizlik sürerse yardım yolları gösterilecek.\n\nProva sırasında ağrı, baş dönmesi, rahatsızlık veya güvenlik kaygısı hissederseniz durun ve yardım yolunu kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1004,
+   "module": "M4 Gün 18 — ADJ-P1-01 Firm stable surface",
+   "field": "Başlık",
+   "revised": "Ek teknik: güvenli ve sabit yüzeye oturma",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1006,
+   "module": "M4 Gün 18 — ADJ-P1-01 Firm stable surface",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu ek tekniğin sizin için etkinleştirilmesi, kesin etkili olduğu anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1007,
+   "module": "M4 Gün 18 — ADJ-P1-01 Firm stable surface",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu ek teknik sizin için etkinleştirilmişse, güvenli ve sabit bir yüzeye oturun. Yüzeyin dengeli olduğundan emin olun. Yüzey dengesizse veya ağrı ya da rahatsızlık hissederseniz uygulamayı bırakın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1010,
+   "module": "M4 Gün 18 — ADJ-P1-02 Toe curls",
+   "field": "Başlık",
+   "revised": "Ek teknik: ayak parmaklarını kıvırma",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1012,
+   "module": "M4 Gün 18 — ADJ-P1-02 Toe curls",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu ek tekniğin sizin için etkinleştirilmesi, kesin etkili olduğu anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1013,
+   "module": "M4 Gün 18 — ADJ-P1-02 Toe curls",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu ek teknik sizin için etkinleştirilmişse, güvenli biçimde otururken veya sabit dururken ayak parmaklarınızı kısa süre kıvırın. Kramp, ağrı, rahatsızlık veya dengesizlik olursa bırakın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1018,
+   "module": "M4 Gün 18 — PFM-URG-01",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu beceriyi yalnız doktorunuz sizin için etkinleştirdiyse ve doğru kasılmayı yapabildiğiniz doğrulandıysa kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1019,
+   "module": "M4 Gün 18 — PFM-URG-01",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu adımı yalnız doktorunuz sizin için etkinleştirdiyse ve pelvik taban kaslarınızı doğru kasabildiğiniz doğrulandıysa uygulayın.\n\nSize öğretilen biçimde 5–8 hızlı ve kısa pelvik taban kası kasılması yapın. Kasılırken karnınızı sıkmayın ve nefesinizi tutmayın.\n\nAğrı, belirgin rahatsızlık, doğru kasılmadan emin olamama veya rahat nefes alamama durumunda bırakın ve doktorunuza danışın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1049,
+   "module": "M4 Gün 19 — ADJ-P1-03 Seated heel pressure",
+   "field": "Başlık",
+   "revised": "Ek teknik: oturarak topuğu zemine bastırma",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1051,
+   "module": "M4 Gün 19 — ADJ-P1-03 Seated heel pressure",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu ek tekniğin sizin için etkinleştirilmesi, kesin etkili olduğu anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1052,
+   "module": "M4 Gün 19 — ADJ-P1-03 Seated heel pressure",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu ek teknik sizin için etkinleştirilmişse, güvenli biçimde otururken topuğunuzu zemine bastırın.\n\nTopuk veya ayak ağrısı, rahatsızlık, ayağınızda cilt sorunu, his kaybı şüphesi ya da dengesizlik varsa bu tekniği uygulamayın; uygulama sırasında fark ederseniz bırakın ve klinik ekibinizden yardım isteyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1055,
+   "module": "M4 Gün 19 — ADJ-P1-04 Seated leg crossing",
+   "field": "Başlık",
+   "revised": "Ek teknik: oturarak bacak çaprazlama",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1057,
+   "module": "M4 Gün 19 — ADJ-P1-04 Seated leg crossing",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Bu ek tekniğin sizin için etkinleştirilmesi, kesin etkili olduğu anlamına gelmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1058,
+   "module": "M4 Gün 19 — ADJ-P1-04 Seated leg crossing",
+   "field": "İçerik metni / html / metin 2",
+   "revised": "Bu ek teknik sizin için etkinleştirilmişse, güvenli biçimde otururken bacaklarınızı rahatça çaprazlayın.\n\nKalça veya diz ağrısı, uyuşma ya da herhangi bir rahatsızlık varsa bu tekniği uygulamayın; uygulama sırasında fark ederseniz bırakın. Güvenli biçimde oturamıyorsanız uygulamayın. Bu durumlarda klinik ekibinizden yardım isteyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1187,
+   "module": "M5 Gün 23 — Doğal ani sıkışma olayı",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Doğal bir ani sıkışma olayı yaşadıysanız, olay geçtikten sonra ve sizin için güvenli bir zamanda kısa bir kayıt oluşturabilirsiniz. Her olayı kaydetmeniz gerekmez; daha sonra kaydedebilir veya bu kaydı atlayabilirsiniz.\n\nBu kayıt bir başarı testi değildir. Uygulayabildiklerinizi ve zorlandığınız noktaları belirtin; hatırlamadığınız bilgileri tahmin etmeyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1269,
+   "module": "M5 Gün 25 — Klinik yardım",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Planınız, başlangıç işeme aralığınız, başlangıç veya doktor değerlendirme tarihiniz, başka bir sağlık talimatıyla çelişki, uygulama güçlüğü veya tedavinizle ilgili acil olmayan sorularınız için “Plan veya tedavi sorusu” seçeneğini kullanın.\n\nYeni ya da kaygı verici bir belirtiniz varsa beceri dizisini durdurun ve “Yeni güvenlik belirtisi” seçeneğini kullanın.\n\nNavikont belirtilerinizin nedenini belirlemez, sorunuzu klinik olarak yorumlamaz ve planınızı değiştirmez. Plan kararını doktorunuz verir.\n\nAcil yardım gerektiğini düşünüyorsanız uygulama içinden yanıt beklemeyin.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1284,
+   "module": "M5 Gün 25 — Teknik destek",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Teknik destek; uygulamaya giriş, ekranın veya içeriğin açılmaması, ses, altyazı, yazı görüntüleme, bildirim, kayıt ve senkronizasyon sorunları içindir.\n\nTeknik destek planınızı, belirtilerinizi veya tedavinizi yorumlayamaz ve değiştiremez. Planınız veya belirtilerinizle ilgili sorular için Klinik yardım yolunu kullanın.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1289,
+   "module": "M5 Gün 25 — Yeni güvenlik belirtisi",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Beceri dizisini durdurun. Aşağıdaki durumlardan biri varsa gecikmeden klinik yardım yolunu kullanın:\n\n• İdrarda görünür kan\n• Yeni belirgin ağrı veya yanma\n• Ateşle birlikte idrar yollarıyla ilgili belirti\n• İdrar yapamama\n• Mesaneyi boşaltmada yeni ve belirgin güçlük\n• Ani olağan dışı kötüleşme\n• Yeni nörolojik (sinir sistemiyle ilgili) belirti\n• Başka kaygı verici yeni bir durum\n\nBu liste tanı koymaz ve bütün olası durumların eksiksiz listesi değildir.\n\nDurumunuzun acil olduğunu düşünüyorsanız uygulama yanıtını beklemeyin. Bulunduğunuz yerdeki yerel acil sağlık hizmetine başvurun.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 1310,
+   "module": "M5 Gün 26 — 02:30–03:10",
+   "field": "Açıklama",
+   "revised": "Uygulama özeti, tam bir mesane günlüğü değildir. Doktorunuzun belirlediği uygulama döneminde güncel planınızı genel olarak nasıl uygulayabildiğinizi, doğal ani sıkışma yaşayıp yaşamadığınızı ve zorlandığınız durumları kısaca kaydedebilirsiniz. Her alanı doldurmanız veya her olayı kaydetmeniz gerekmez.",
+   "disposition": "change",
+   "flags": []
+  },
+  {
+   "sheetRow": 3291,
+   "module": "M8 Gün 89 — Program tamamlandı",
+   "field": "Başlık",
+   "revised": "Aktif Navikont Core programınız kapandı",
+   "disposition": "merge_duplicate",
+   "flags": []
+  },
+  {
+   "sheetRow": 3293,
+   "module": "M8 Gün 89 — Program tamamlandı",
+   "field": "İçerik metni / html / metin 1",
+   "revised": "Core kapsamındaki aktif görevleriniz ve tedaviye bağlı hatırlatıcılarınız sona erdi. Doktorunuzun bundan sonrası için geçerli talimatı: {{current_instruction}}. Kayıtlarınıza ve size açık tutulan yardım yollarına erişmeye devam edebilirsiniz.",
+   "disposition": "merge_duplicate",
+   "flags": [
+    "DYNAMIC_BINDING"
+   ]
+  }
+ ]
+}

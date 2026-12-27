@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@source './';
+@source '../../../apps/doctor-web/src';
+@source '../../../apps/admin-web/src';
+
+/* Geist colour roles: 100–300 component backgrounds, 400–600 borders, 700–800 solid fills, 900–1000 text. */
+:root {
+  --gray-100: #f2f2f2; --gray-200: #ebebeb; --gray-400: #eaeaea; --gray-500: #c9c9c9; --gray-600: #a8a8a8; --gray-700: #8f8f8f; --gray-900: #4d4d4d; --gray-1000: #171717;
+  --blue-100: #f0f7ff; --blue-400: #cce6ff; --blue-700: #006bff; --blue-900: #0059b8;
+  --red-100: #fff0f0; --red-400: #fdd8d8; --red-800: #da2f35; --red-900: #b3242a;
+  --amber-100: #fff6e5; --amber-400: #ffddbf; --amber-900: #8f4700;
+  --green-100: #effbef; --green-400: #c1e8c4; --green-900: #1f6b30;
+
+  /* shadcn/ui tokens mapped to Geist */
+  --background: #ffffff; --foreground: var(--gray-1000);
+  --card: #ffffff; --card-foreground: var(--gray-1000);
+  --popover: #ffffff; --popover-foreground: var(--gray-1000);
+  --primary: var(--gray-1000); --primary-foreground: #ffffff;
+  --secondary: var(--gray-100); --secondary-foreground: var(--gray-1000);
+  --muted: var(--gray-100); --muted-foreground: var(--gray-900);
+  --accent: var(--gray-100); --accent-foreground: var(--gray-1000);
+  --destructive: var(--red-800);
+  --border: var(--gray-400);
+  --input: var(--gray-700); /* darker than a decorative border so a field edge keeps 3:1 contrast */
+  --ring: var(--blue-700);
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px;
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-info: var(--blue-900); --color-info-bg: var(--blue-100); --color-info-line: var(--blue-400);
+  --color-ok: var(--green-900); --color-ok-bg: var(--green-100); --color-ok-line: var(--green-400);
+  --color-warn: var(--amber-900); --color-warn-bg: var(--amber-100); --color-warn-line: var(--amber-400);
+  --color-stop: var(--red-900); --color-stop-bg: var(--red-100); --color-stop-line: var(--red-400);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans text-sm antialiased; }
+  h1 { @apply text-2xl font-semibold tracking-[-0.04em]; }
+  h2 { @apply text-base font-semibold tracking-[-0.02em]; }
+  h3 { @apply mt-5 mb-1.5 text-sm font-semibold first:mt-0; }
+  p { @apply my-1.5 leading-5; }
+  small { @apply text-[13px] text-muted-foreground; }
+  a { @apply font-medium text-info underline-offset-4 hover:underline; }
+  a:focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-ring; }
+  main:focus { outline: none; }
+  ul:not([class]) { @apply my-1 list-disc space-y-1 pl-4; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  .head { @apply mb-8 flex flex-wrap items-end justify-between gap-4 [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-muted-foreground; }
+  .row { @apply mt-4 flex flex-wrap items-center gap-2; }
+  :is(.head, td) .row { @apply mt-0; }
+  .two { @apply grid items-start grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-3; }
+  .two:has([type='datetime-local']) { @apply grid-cols-1; }
+  .panel { @apply border-t py-6; }
+  .panel:first-child, .head + .panel { @apply border-t-0 pt-0; }
+  .review { @apply grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start; }
+  .side { @apply min-w-0 scroll-mt-20 rounded-lg border p-4 sm:p-5 [&>.panel:last-child]:pb-0; }
+  h3 > [data-slot='badge'] { @apply ml-2; }
+  .steps { @apply relative m-0 mb-8 flex list-none gap-6 overflow-x-auto border-b p-0; }
+  .quote { @apply my-2 border-l-2 pl-3 leading-5 whitespace-pre-wrap; border-color: var(--gray-500); }
+  .preview { @apply my-3 rounded-lg border border-dashed p-4; border-color: var(--gray-600); }
+}
+
+@layer utilities {
+  .head fieldset { @apply my-0; }
+  td > [data-slot='collapsible'], td > .row, td > button { @apply -my-1.5; }
+  td > div:has(> [data-slot='checkbox']) { @apply my-0; }
+  .step { @apply -mb-px h-auto flex-col items-start gap-0.5 rounded-none border-b-2 border-transparent px-0 pt-1 pb-3 text-left font-medium text-muted-foreground hover:bg-transparent; }
+  .step small { @apply font-normal; }
+  .step[aria-current] { @apply border-foreground text-foreground; }
+
+  .tbl { container-type: inline-size; }
+  @container (max-width: 40rem) {
+    .tbl :is(table, tbody, tr, td) { display: block; }
+    .tbl thead { @apply sr-only; }
+    .tbl tr { @apply py-3; }
+    .tbl tr:first-child { @apply pt-0; }
+    .tbl td { position: relative; min-height: 1.75rem; padding: 0.25rem 0 0.25rem 8.5rem; }
+    .tbl td::before { content: attr(data-label); position: absolute; left: 0; width: 8rem; font-size: 13px; color: var(--muted-foreground); }
+    .tbl td:is(:first-child, [data-label='']) { padding-left: 0; }
+    .tbl td:is(:first-child, [data-label=''])::before, .tbl td:empty { display: none; }
+    .tbl td > [data-slot='collapsible'], .tbl td > button { margin-block: 0; }
+  }
+  @media (pointer: coarse) {
+    [data-slot='button']:not(.step), [data-slot='input'], [data-slot='select-trigger'], fieldset label { min-height: 44px; }
+    .tbl td > a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+}
+/* Printing with an open access card prints that card alone. */
+@media print {
+  body:has(.access-card) * { visibility: hidden; transition: none !important; }
+  .access-card, .access-card * { visibility: visible !important; }
+  .access-card { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}

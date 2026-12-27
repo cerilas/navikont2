@@ -1,0 +1,40 @@
+{
+ "files": [
+  {
+   "name": "NAVIKONT_M1-M8_Yazilimci_Teslimi.xlsx",
+   "sha256": "2897ee771dede39e9abc9e6a7580d2fbf7b98b82b853f39a101507fa8f9357df",
+   "expected": "2897ee771dede39e9abc9e6a7580d2fbf7b98b82b853f39a101507fa8f9357df",
+   "status": "VERIFIED"
+  },
+  {
+   "name": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx",
+   "sha256": "91747e7028fc2897fbeed3f807c55c97767015121139cb439689f8dc096aa8bd",
+   "expected": null,
+   "status": "LOCAL_COPY_NOT_IN_SPEC_MANIFEST"
+  },
+  {
+   "name": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx",
+   "sha256": "ff949b0eb5d6ea39179e14e47ffdeac1bc64de9a50250598ab2c093950b37021",
+   "expected": null,
+   "status": "LOCAL_COPY_NOT_IN_SPEC_MANIFEST"
+  },
+  {
+   "name": "NAVIKONT_Modul_4_FINAL_LOCKED_v1.0.docx",
+   "sha256": "e55cd9d7edbf665d49447c116bc2c19ef67110635b6a2fb3cd4b9e3ca59b08dd",
+   "expected": null,
+   "status": "LOCAL_COPY_NOT_IN_SPEC_MANIFEST"
+  },
+  {
+   "name": "Navikont_Ozgur_Hoca_Dosyalar_2026-12-26.zip",
+   "sha256": null,
+   "expected": "7df0e3740d005f87d577c9390a858df00520a68987ab593c15874967f283d256",
+   "status": "DELIVERED_UNPACKED_HASH_NOT_VERIFIABLE"
+  },
+  {
+   "name": "Navikont_Developer_Implementation_FINAL_DEV01_DEV07_EERM_FINAL_v1.0.xlsx",
+   "sha256": "8eb299961d1cffdf49fb2d582082e6c409170bddc142f6cfa6dde610ab78e5b3",
+   "expected": "8eb299961d1cffdf49fb2d582082e6c409170bddc142f6cfa6dde610ab78e5b3",
+   "status": "VERIFIED"
+  }
+ ]
+}

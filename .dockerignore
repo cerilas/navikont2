@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+.git
+.pgdata
+.env
+.env.*
+**/.env
+**/.env.*
+apps/patient-mobile
+docs/spec/source
+docs/spec/content-mapping.json
+docs/spec/legacy-assignment-mapping.json
+docs/evidence
+docs/review
+test-results

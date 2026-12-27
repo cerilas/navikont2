@@ -1,0 +1,527 @@
+{
+ "sourceSha256": "2897ee771dede39e9abc9e6a7580d2fbf7b98b82b853f39a101507fa8f9357df",
+ "patient": [
+  {
+   "id": "M1-01",
+   "module": "M1",
+   "focus": "Eğitim ve hazırlık",
+   "screen": "Kabul ve açılış",
+   "requirement": "Nokta 0 uygunluk onayıyla M1 açılır. Teknik onboarding ayrı kalır.",
+   "acceptance": "Onaysız hastada M1 kapalı.",
+   "basis": "M1 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 5
+   }
+  },
+  {
+   "id": "M1-02",
+   "module": "M1",
+   "focus": "Eğitim ve hazırlık",
+   "screen": "Gün 1–2 D1/D2",
+   "requirement": "Mesane ve belirti eğitimi, ardından davranış tedavisi. Eşdeğer medya aynı oturumda alternatif.",
+   "acceptance": "İlk iki günde sayaç ve paralel kayıt yok.",
+   "basis": "M1 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 6
+   }
+  },
+  {
+   "id": "M1-03",
+   "module": "M1",
+   "focus": "Eğitim ve hazırlık",
+   "screen": "Gün 3 D3",
+   "requirement": "S01–S05 rol ve yardım, S06 güvenlik, S07 yol haritası, S08 katılım onayı, yedi soruluk kontrol, tamamlanma.",
+   "acceptance": "Kritik yanlışta açıklama ve tekrar. Çözülmeden M2 açılmaz.",
+   "basis": "M1 Master §8",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 7
+   }
+  },
+  {
+   "id": "M1-04",
+   "module": "M1",
+   "focus": "Eğitim ve hazırlık",
+   "screen": "Atama temizliği",
+   "requirement": "Gün gün akış 13–15, 22–24, 33–35 eski formlar ve sayaç. 32/42 görüşme kartı, 53/60 zorunlu tekrar. Ortak yardım görev listesi yerine daima erişilebilir.",
+   "acceptance": "M1 bitince yalnız M2 hazırlığı açılır.",
+   "basis": "Ana akış",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 8
+   }
+  },
+  {
+   "id": "M2-05",
+   "module": "M2",
+   "focus": "Başlangıç günlüğü",
+   "screen": "D01–D07 öğren ve dene",
+   "requirement": "Günlük öğretimi, ölçüm gösterimi, eksik veri senaryosu, D06 deneme ve D07 kontrol.",
+   "acceptance": "Deneme kaydı klinik veri kümesine girmez.",
+   "basis": "M2 Master v1.2",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 9
+   }
+  },
+  {
+   "id": "M2-06",
+   "module": "M2",
+   "focus": "Başlangıç günlüğü",
+   "screen": "D08–D09 gerçek günlük",
+   "requirement": "Tek oturum. İşeme, sıvı, kaçırma ve ana uyku olayları. İsteğe bağlı hatırlatma. Olay ve giriş zamanı ayrı.",
+   "acceptance": "Tekrar açınca aynı oturum. Bilinmeyen ve ölçülmeyen sıfır olmaz.",
+   "basis": "I425 I528–I543",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 10
+   }
+  },
+  {
+   "id": "M2-07",
+   "module": "M2",
+   "focus": "Başlangıç günlüğü",
+   "screen": "D10 gönderim",
+   "requirement": "Hedef 72 saat. En az 24 saatlik gerçek kayıt ile gönderim veya aynı oturumda 72 saate devam. Boş oturum salt zamanla tamamlanmaz.",
+   "acceptance": "23:59 kapalı. 24/48 saatte geçerli kayıt gönderilebilir. Tekrar gönderim çoğaltmaz.",
+   "basis": "I425 I550–I555",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 11
+   }
+  },
+  {
+   "id": "M2-08",
+   "module": "M2",
+   "focus": "Başlangıç günlüğü",
+   "screen": "Check-in 1",
+   "requirement": "Doğrulanmış sunucu teslimi doktor incelemesine gider. Doktor açıklama, ek süre veya ayrı tekrar isteyebilir.",
+   "acceptance": "Gönderim sonrası M3 kapalı. Güncel plan onaylanıp yayımlanınca açılır.",
+   "basis": "I554–I555",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 12
+   }
+  },
+  {
+   "id": "M3-09",
+   "module": "M3",
+   "focus": "Kişisel planı anlama",
+   "screen": "Onaylı plan",
+   "requirement": "Doktor A sabit, B koşullu ya da C hazırlığı uzat şablonu seçer. Başlangıç aralığını kendisi belirler. B için 180 dk referans hedef, 15 dk artış, 7 gün değiştirilebilir şablon değerleridir.",
+   "acceptance": "Taslak yayımlanmaz. Örnek değer hastaya reçete olmaz.",
+   "basis": "M3 Master ve I563–I568",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 13
+   }
+  },
+  {
+   "id": "M3-10",
+   "module": "M3",
+   "focus": "Kişisel planı anlama",
+   "screen": "D01–D10",
+   "requirement": "Planın dayanağı, hasta hedefi, başlangıç, geçerli aralık, hedef, başlangıç ve kontrol tarihleri. Soru ve hatırlatıcı ayrı işlemler.",
+   "acceptance": "Doğru hasta ve plan sürümü. Gelecek basamak bugünkü talimat gibi gösterilmez.",
+   "basis": "I565–I630",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 14
+   }
+  },
+  {
+   "id": "M3-11",
+   "module": "M3",
+   "focus": "Kişisel planı anlama",
+   "screen": "D11–D13",
+   "requirement": "Sorular ve notlar, anlama kontrolü ve kapanış. İçerik ve gün/sıra eşlemesini oluştur.",
+   "acceptance": "Kritik yanlış veya güvenlik engeliyle M4 kapalı. Eski sayaç/tedavi görevi açılmaz.",
+   "basis": "I630",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 15
+   }
+  },
+  {
+   "id": "M4-12",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D01–D05 temel sıra",
+   "requirement": "Ani sıkışmayı tanı ve kaçırmadan ayır. Dur ve güvenli pozisyon al. Gevşe ve rahat nefese odaklan.",
+   "acceptance": "Gerçek sıkışma oluşturma, geri sayım ve bekleme hedefi yok.",
+   "basis": "M4 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 16
+   }
+  },
+  {
+   "id": "M4-13",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D01–D03 ve D13",
+   "requirement": "Belirgin istek yokken “ne olur ne olmaz” işemeyi tanı. Evet: açıklama ve örnek prova. Emin değilim: örneklerle ayrım. Hayır: ek görev yok.",
+   "acceptance": "Planlı zamanı ve özel doktor talimatını koru. Yeni işeme aralığı veya bekleme görevi üretme.",
+   "basis": "M4 kilit kaydı v1.1",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 17
+   }
+  },
+  {
+   "id": "M4-14",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D06 PFM",
+   "requirement": "Aynı kısa video doktor onayıyla ilk öğretim veya pekiştirme için açılır. Mikro podcast hatırlatır. Gerçek kullanım için ayrı doğrulama ve etkinleştirme gerekir.",
+   "acceptance": "İzleme klinik doğrulama oluşturmaz. Onaysız hastaya içerik açılmaz.",
+   "basis": "M4 D06 eki",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 18
+   }
+  },
+  {
+   "id": "M4-15",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D07–D08",
+   "requirement": "10 dikkat kartı. Bir görev, favori/yedek erişimi, isteğe bağlı baş etme cümlesi.",
+   "acceptance": "Puan ve geri sayım yok. Atla geçerli.",
+   "basis": "M4 D07 ve kilit kaydı",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 19
+   }
+  },
+  {
+   "id": "M4-16",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D09 ve SIM-A07",
+   "requirement": "Doktorun açtığı teknikleri sıkışma yokken oturum başına bir tane öğret. Oturma, parmak, topuk, çaprazlama sırası. Karışan teknik tekrar. Burun kökü ve kulak memesi araştırma adayı olarak kapalı.",
+   "acceptance": "Atamasız hastada dal atlanır. Tam provada tek ek teknik.",
+   "basis": "M4 D09 ve kilit kaydı",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 20
+   }
+  },
+  {
+   "id": "M4-17",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "D10–D13 ve SIM-A08–A12",
+   "requirement": "Hissi yeniden değerlendir. A08 dört yanıt da geçerli. A09 bağlama göre tek kısa tekrar veya yardım. A10 güvenli kontrollü hareket. Güncel plan ve tamamlanma anlamı.",
+   "acceptance": "Kritik yanlış çözülmeden M5 açılmaz. Açık engel veya geçersiz plan geçişi durdurur.",
+   "basis": "M4 Master Ek E",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 21
+   }
+  },
+  {
+   "id": "M4-18",
+   "module": "M4",
+   "focus": "Beceri öğretimi ve prova",
+   "screen": "Doğal sıkışma",
+   "requirement": "Daha önce öğrenilmiş ve doktorca gerçek kullanım için onaylı beceri kullanılabilir. Bir olayda en fazla bir ek teknik.",
+   "acceptance": "Olay yeni eğitim, sayaç, M4 tamamlama ya da M5 kaydı tetiklemez.",
+   "basis": "M4 kilit kaydı",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 22
+   }
+  },
+  {
+   "id": "M5-19",
+   "module": "M5",
+   "focus": "Gerçek yaşam uygulaması",
+   "screen": "İlk uygulama",
+   "requirement": "Aktif plan + güvenli tam prova + çözülmüş kritik yanlışlar + açık güvenlik engeli yok. Olağan yaşamda uygulama, olay anında telefon görevi yok.",
+   "acceptance": "Takvim tek başına M5 açmaz.",
+   "basis": "M5 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 23
+   }
+  },
+  {
+   "id": "M5-20",
+   "module": "M5",
+   "focus": "Gerçek yaşam uygulaması",
+   "screen": "Günlük özet",
+   "requirement": "Örnek 22–35 günleri. Plan uygulaması, doğal sıkışma, güçlük. Sıkışma varsa beceri kullanımı sorulur.",
+   "acceptance": "Yanıtsız, sıkışma olmadı ve kullanamadı ayrı.",
+   "basis": "İnceleme kararı",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 24
+   }
+  },
+  {
+   "id": "M5-21",
+   "module": "M5",
+   "focus": "Gerçek yaşam uygulaması",
+   "screen": "Seçilmiş olay",
+   "requirement": "İsteğe bağlı. Güvenli zamanda bağlam, kullanım, hissin seyri ve isteğe bağlı not.",
+   "acceptance": "Kayıt yoksa olay yok varsayılmaz. Beceri kullanımı ve belirti sonucu ayrı.",
+   "basis": "M5 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 25
+   }
+  },
+  {
+   "id": "M5-22",
+   "module": "M5",
+   "focus": "Gerçek yaşam uygulaması",
+   "screen": "Haftalık özet",
+   "requirement": "Örnek ilk 36. gün, 29–35 dönemi. O gün günlük özet yok. Bağımsız kullanım sorusu pilot taslağı.",
+   "acceptance": "29. günde günlük özet korunur. Aynı oturumdaki plan kontrolü ayrı kayıt.",
+   "basis": "İnceleme kararı",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 26
+   }
+  },
+  {
+   "id": "M5-23",
+   "module": "M5",
+   "focus": "Gerçek yaşam uygulaması",
+   "screen": "Onaylı ilerleme",
+   "requirement": "Fiili basamak başlangıcına göre. Süre dolmuş, geçerli onaylı sonraki basamak, yanıt Evet/Hayır/Hayır, güvenlik engeli yok. Hasta geçişi seçer.",
+   "acceptance": "Olumsuz/eksik yanıtta artış yok. Birikmiş basamak atlanmaz. Yeni doktor onay işi oluşmaz.",
+   "basis": "I598",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 27
+   }
+  },
+  {
+   "id": "M6-24",
+   "module": "M6",
+   "focus": "Orta klinik değerlendirme",
+   "screen": "Check-in 2",
+   "requirement": "Doktor güncel plan sürümü, dönem, eksikler ve güçlükleri tek özette görür. Sürdür, güncelle veya ek inceleme/bekletme.",
+   "acceptance": "Haftalık özet M6 incelemesi açmaz. Orta kontrol veya yetkili erken inceleme tetikler.",
+   "basis": "M6 Master ve doktor arayüzü v0.2",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 28
+   }
+  },
+  {
+   "id": "M6-25",
+   "module": "M6",
+   "focus": "Orta klinik değerlendirme",
+   "screen": "Yayın ve aktivasyon",
+   "requirement": "Karar, hasta iletişimi ve etkin plan ayrı. Gelecek tarih ve gerekli anlama kontrolü tamamlanınca yeni sürüm devreye girer.",
+   "acceptance": "Eski plan yalnız geçiş politikası ve gerçek durumu uygunsa sürer. Askıda eski plan gösterilmez.",
+   "basis": "I1956 I1966 I1971 I1989",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 29
+   }
+  },
+  {
+   "id": "M7-26",
+   "module": "M7",
+   "focus": "Atanmış ek destek",
+   "screen": "Koşullu giriş",
+   "requirement": "Orta kontrolde doktor PFM, sıvı veya kafeini bağımsız atar. Gerekçe, başlangıç ve inceleme tarihi hasta kartında.",
+   "acceptance": "Atama yoksa görev yok. Ana plan korunur.",
+   "basis": "M7 Master ve Pack",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 30
+   }
+  },
+  {
+   "id": "M7-27",
+   "module": "M7",
+   "focus": "Atanmış ek destek",
+   "screen": "PFM",
+   "requirement": "Doğru kasılma klinik doğrulaması ve doktorun belirlediği egzersiz planı. Gösterim ve anlama kontrolü.",
+   "acceptance": "M4 kısa sıkışma becerisi ile M7 egzersiz programı ayrı.",
+   "basis": "M7 Pack 01",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 31
+   }
+  },
+  {
+   "id": "M7-28",
+   "module": "M7",
+   "focus": "Atanmış ek destek",
+   "screen": "Sıvı ve kafein",
+   "requirement": "Gözlem ve kişisel değişiklik ayrı. Yalnız atanan alanı kaydet. Kafein değişikliğinin hasta gerekçesi ve sınırı görünür.",
+   "acceptance": "Gözlemden otomatik hedef veya nedensellik üretilmez.",
+   "basis": "M7 Pack 02 I2440",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 32
+   }
+  },
+  {
+   "id": "M7-29",
+   "module": "M7",
+   "focus": "Atanmış ek destek",
+   "screen": "Güçlük ve sonlandırma",
+   "requirement": "Rutin güçlükte onaylı hatırlatma/öğretim. Klinik sorunda uygun yardım. Her destek ayrı durur; süre sonu, hasta arası ve doktor bekletmesi ayrı.",
+   "acceptance": "Kapatılan desteğin hatırlatıcısı durur. Ana plan ve diğer aktif destek korunur.",
+   "basis": "M7 Master",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 33
+   }
+  },
+  {
+   "id": "M8-30",
+   "module": "M8",
+   "focus": "Son değerlendirme",
+   "screen": "ASM son günlük",
+   "requirement": "Ayrı oturum. M2 gibi 72 saat hedef, 24 saat gerçek kayıtla gönderim. 24/48 saat gerçek süresiyle gösterilir.",
+   "acceptance": "M2 kaydı üzerine yazılmaz. 23:59 göndermez. Devam aynı oturumu korur.",
+   "basis": "M8 Pack v1.1",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 34
+   }
+  },
+  {
+   "id": "M8-31",
+   "module": "M8",
+   "focus": "Son değerlendirme",
+   "screen": "PROM ve karşılaştırma",
+   "requirement": "Yalnız atanmış onaylı ölçek. Eksikler görünür. Farklı süreli ham toplamdan doğrudan değişim hesabı yok.",
+   "acceptance": "Eski Evet/Hayır quiz, puan ve otomatik responder çıktısı kaldırılır.",
+   "basis": "M8 Pack v1.1",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 35
+   }
+  },
+  {
+   "id": "M8-32",
+   "module": "M8",
+   "focus": "Son değerlendirme",
+   "screen": "Check-in 3 ve kapanış",
+   "requirement": "Doktor son özeti görür ve bakım yolunu belirler. C5 bekleyen kapanış; C6 gerçek kapanış; C7 devam teklifi; C8 devir; C9 sonlandırma.",
+   "acceptance": "FD-01 ve kapanış işlemleri doğrulanmadan kapandı görünmez. Eski bildirim görevi yeniden açmaz.",
+   "basis": "I3293–I3295",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 36
+   }
+  },
+  {
+   "id": "M8-33",
+   "module": "M8",
+   "focus": "Son değerlendirme",
+   "screen": "Devam ve destekler",
+   "requirement": "Devam için ayrı teklif, hasta seçimi ve yeni atama. Her aktif M7 desteğinin kapanış sonrası kararı açık.",
+   "acceptance": "90. gün tek başına kapanış değil. Çocuk işlemi başarısızsa yarım kapanış başarılı görünmez.",
+   "basis": "M8 Pack v1.1",
+   "source": {
+    "sheet": "M1-M8 Uygulama",
+    "row": 37
+   }
+  }
+ ],
+ "doctor": [
+  {
+   "id": "DR-00",
+   "screen": "Nokta 0",
+   "trigger": "Programa giriş öncesi",
+   "shown": "Kimlik, yakınma, öykü, ilaçlar, değerlendirme bulguları, protokol sürümü ve kırmızı bayraklar",
+   "doctorAction": "Her madde var/yok/değerlendirilmedi. Uygun / ek değerlendirme / uygun değil. Gerekçe ve sonraki adım.",
+   "systemResult": "Sadece doktorun uygunluk onayı M1’i açar. Açık veya belirsiz kırmızı bayrakta giriş bekler.",
+   "links": "M1-01",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 5
+   }
+  },
+  {
+   "id": "DR-01",
+   "screen": "Check-in 1",
+   "trigger": "M2 günlüğü ulaştı",
+   "shown": "Gerçek kayıt süresi, eksikler, ölçülebilen sonuçlar, hasta hedefi, açık konular",
+   "doctorAction": "A: Sabit aralık. B: Önceden onaylı koşullu basamaklar. C: Hazırlığı uzat. Beceri izinlerini ve kontrol tarihlerini kaydet.",
+   "systemResult": "Yayımlanan plan M3’te görünür. Ek kayıt istenirse inceleme bekler.",
+   "links": "M2-08 / M3-09",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 6
+   }
+  },
+  {
+   "id": "DR-02",
+   "screen": "Check-in 2",
+   "trigger": "Planlanan orta kontrol; erken inceleme bağımsız",
+   "shown": "Mevcut plan ve başlangıç, fiili basamak, güçlükler, eksikler, M5 özetleri",
+   "doctorAction": "Sürdür, güncelle, ek inceleme veya beklet. Varsa PFM, sıvı, kafein desteğini ayrı ata.",
+   "systemResult": "Hasta şu anki talimatı ve varsa gelecekteki planı ayrı görür. Atamasız M7 görev üretmez.",
+   "links": "M6-24 / M7-26",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 7
+   }
+  },
+  {
+   "id": "DR-03",
+   "screen": "Check-in 3",
+   "trigger": "M8 son değerlendirmesi",
+   "shown": "M2/M8 gerçek kayıt süreleri ve eksikler, varsa sonuç ölçeği, plan ve aktif destekler",
+   "doctorAction": "Tamamla, devam desteği teklif et, bakım devri veya incelemeyi sürdür. Her desteğin sonucunu seç.",
+   "systemResult": "Hastaya güncel talimat ve takip gösterilir. Kapanış tüm işlemler doğrulanınca tamamlanır.",
+   "links": "M8-30 / M8-32 / M8-33",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 8
+   }
+  },
+  {
+   "id": "DR-04",
+   "screen": "Erken inceleme",
+   "trigger": "Klinik yardım talebi veya protokoldeki koşul",
+   "shown": "Neden, zaman, sorumlu ekip ve ilişkili planlı kontrol",
+   "doctorAction": "Kayıt ayrı, varsa planlı kontrolle bağlantılı. Teslim durumu görünür.",
+   "systemResult": "Planlı kontrol tarihi veya aktif plan kendiliğinden değişmez. Teslim doğrulanmadan ulaştı mesajı yok.",
+   "links": "Doktor arayüzü v0.2",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 9
+   }
+  },
+  {
+   "id": "DR-05",
+   "screen": "Kontroller listesi",
+   "trigger": "Doktor ana ekranı",
+   "shown": "İlk değerlendirme, inceleme gerekenler, planlı ve tamamlanan kontroller, hasta arama",
+   "doctorAction": "Bugün / yaklaşan / gecikmiş / tümü. Hasta kartında geçerli plan ve açık konu.",
+   "systemResult": "Gecikme zaman bilgisidir. Her günlük veya haftalık özetten doktor görevi oluşmaz.",
+   "links": "Doktor arayüzü v0.2",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 10
+   }
+  },
+  {
+   "id": "DR-06",
+   "screen": "Karar ve sürüm",
+   "trigger": "Kontrol ayrıntısı",
+   "shown": "Hasta, dönem, etkin ve gelecek plan, geçmiş kararlar, hasta mesajı",
+   "doctorAction": "Taslak → önizleme → onay → yayımlama. Hata, tekrar deneme, kim ve ne zaman.",
+   "systemResult": "Tekrarlı gönderim tek karara bağlanır. Başarısız yayında yeni plan etkin görünmez.",
+   "links": "Doktor arayüzü v0.2",
+   "source": {
+    "sheet": "Doktor Kontrolleri",
+    "row": 11
+   }
+  }
+ ]
+}

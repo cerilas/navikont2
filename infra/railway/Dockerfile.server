@@ -1,0 +1,15 @@
+# API, worker and migration share one image. Build context: repository root.
+FROM node:24.16.0-bookworm-slim
+WORKDIR /app
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
+COPY packages ./packages
+COPY apps/api ./apps/api
+COPY apps/worker ./apps/worker
+COPY apps/doctor-web/package.json ./apps/doctor-web/
+COPY apps/admin-web/package.json ./apps/admin-web/
+COPY docs/spec/*.json ./docs/spec/
+COPY scripts/migrate.ts ./scripts/
+RUN pnpm install --frozen-lockfile
+USER node
+CMD ["node_modules/.bin/tsx", "apps/api/src/main.ts"]

@@ -1,0 +1,48 @@
+{
+  "name": "navikont-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "spec:freeze": "tsx packages/content-tools/src/freeze.ts",
+    "spec:validate": "tsx packages/content-tools/src/validate.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run packages",
+    "test:api": "vitest run apps/api",
+    "dev:db": "tsx scripts/dev-db.ts",
+    "dev:api": "tsx apps/api/src/main.ts",
+    "dev:worker": "tsx apps/worker/src/main.ts",
+    "dev:doctor": "pnpm --filter @navikont/doctor-web dev",
+    "dev:admin": "pnpm --filter @navikont/admin-web dev",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx packages/test-fixtures/src/seed.ts",
+    "openapi": "tsx packages/contracts/src/generate.ts",
+    "openapi:check": "tsx packages/contracts/src/generate.ts --check",
+    "trace": "tsx scripts/trace.ts",
+    "build:web": "pnpm --filter @navikont/doctor-web build && pnpm --filter @navikont/admin-web build",
+    "demo": "DEMO_DATA_DIR=.pgdata/demo tsx --env-file-if-exists=.env.local scripts/e2e-stack.ts",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/express": "5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "7.2.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "supertest": "7.3.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

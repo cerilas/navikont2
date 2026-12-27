@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.pgdata/
+.env
+*.log
+test-results/
+playwright-report/
+docs/spec/source/*.xlsx
+apps/patient-mobile/build/
+apps/patient-mobile/.dart_tool/
+docs/spec/source/*.docx
+docs/spec/content-mapping.json
+docs/spec/legacy-assignment-mapping.json
+docs/review/
+.env.*
+!.env.example

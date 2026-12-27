@@ -1,0 +1,11 @@
+{
+  "name": "@navikont/test-fixtures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@navikont/db": "workspace:*",
+    "@navikont/clinical-domain": "workspace:*"
+  }
+}

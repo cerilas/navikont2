@@ -1,0 +1,23 @@
+import type { Tone } from '@navikont/web-ui'
+export const KIND: Record<string, string> = { POINT_0: 'Nokta 0 • İlk değerlendirme', CHECKIN_1: 'Check-in 1 • İlk plan', CHECKIN_2: 'Check-in 2 • Orta kontrol', CHECKIN_3: 'Check-in 3 • Son kontrol', EARLY_REVIEW: 'Erken inceleme' }
+export const REVIEW: Record<string, [string, Tone]> = { PLANNED: ['Planlandı', 'neutral'], WAITING_DATA: ['Veri bekleniyor', 'neutral'], READY: ['Hazır', 'info'], IN_REVIEW: ['İnceleniyor', 'info'], COMPLETED: ['Tamamlandı', 'ok'] }
+export const DECISION: Record<string, [string, Tone]> = { DRAFT: ['Taslak', 'neutral'], APPROVED: ['Onaylandı', 'info'], PUBLISHED: ['Yayımlandı', 'ok'], PUBLISH_FAILED: ['Yayın başarısız', 'stop'] }
+export const PLAN: Record<string, [string, Tone]> = { PENDING: ['Beklemede', 'warn'], ACTIVE: ['Geçerli', 'ok'], SUSPENDED: ['Askıda', 'warn'], ENDED: ['Sona erdi', 'neutral'], SUPERSEDED: ['Yeni sürümle değişti', 'neutral'] }
+export const PLAN_TYPE: Record<string, string> = { A_FIXED: 'A • Sabit aralık', B_CONDITIONAL: 'B • Koşullu basamaklar', C_EXTEND_PREPARATION: 'C • Hazırlığı uzat' }
+export const BUCKET: Record<string, [string, Tone]> = { TODAY: ['Bugün', 'info'], UPCOMING: ['Yaklaşan', 'neutral'], OVERDUE: ['Gecikmiş', 'warn'], NO_DATE: ['Tarih yok', 'neutral'] }
+export const STATE: Record<string, string> = { ELIGIBILITY_PENDING: 'Uygunluk bekliyor', ORIENTATION: 'Hasta kabulü bekleniyor', ACTIVE: 'Programda', PAUSED: 'Ara verildi', CLOSURE_PENDING: 'Kapanış bekliyor', CLOSED: 'Kapandı' }
+export const REASON: Record<string, string> = { PROGRAM_ENTRY: 'Programa giriş', BASELINE_DIARY: 'Başlangıç günlüğü', PLANNED_MIDPOINT: 'Planlı orta kontrol', FINAL_ASSESSMENT: 'Son değerlendirme', SAFETY_DECLARATION: 'Hasta güvenlik bildirimi', PATIENT_CLINICAL: 'Klinik yardım talebi', PATIENT_PAUSE: 'Ara verme talebi', PATIENT_WITHDRAW: 'Programdan ayrılma talebi' }
+export const CODE: Record<string, string> = { PUBLISH_PLAN: 'Planı yayımla', REQUEST_EXPLANATION: 'Açıklama iste', EXTEND_DIARY: 'Ek kayıt iste', REPEAT_DIARY: 'Yeni günlük iste', CLINICAL_HOLD: 'Klinik bekletme', CONTINUE: 'Sürdür', UPDATE: 'Güncelle', MORE_EVALUATION: 'Ek değerlendirme', COMPLETE: 'Tamamla', OFFER_CONTINUATION: 'Devam desteği teklif et', TRANSFER: 'Bakım devri', KEEP_REVIEWING: 'İncelemeyi sürdür', TERMINATE: 'Sonlandır' }
+export const CODES: Record<string, string[]> = { CHECKIN_1: ['PUBLISH_PLAN', 'EXTEND_DIARY', 'REPEAT_DIARY', 'REQUEST_EXPLANATION', 'CLINICAL_HOLD', 'TERMINATE'], CHECKIN_2: ['CONTINUE', 'UPDATE', 'MORE_EVALUATION', 'CLINICAL_HOLD', 'TERMINATE'], EARLY_REVIEW: ['CONTINUE', 'UPDATE', 'MORE_EVALUATION', 'CLINICAL_HOLD', 'TERMINATE'], CHECKIN_3: ['COMPLETE', 'OFFER_CONTINUATION', 'TRANSFER', 'KEEP_REVIEWING', 'EXTEND_DIARY', 'REPEAT_DIARY', 'TERMINATE'] }
+/** The three plan changes under "Güncelle" and the seven recorded M6 decisions (M6 Master v1.1). */
+export const PLAN_CHANGE: Record<string, string> = { PROGRESS: 'İlerlet', ADJUST: 'Uyarla (yön belirtmeden)', STEP_BACK: 'Geri adım' }
+export const PLAN_DECISION: Record<string, string> = { CONTINUE_CURRENT_PLAN: 'Aynı planla devam', PROGRESS_PLAN: 'İlerlet', ADJUST_PLAN: 'Uyarla', STEP_BACK_PLAN: 'Geri adım', TEMPORARY_HOLD: 'Geçici bekletme', RESUME_PLAN: 'Yeniden başlat', TERMINATE_PLAN: 'Planı sonlandır' }
+export const DELIVERY: Record<string, string> = { RECORDED: 'Kaydedildi, teslim doğrulanmadı', DELIVERED: 'Ekibe ulaştı', FAILED: 'Teslim edilemedi' }
+export const COMPONENT: Record<string, string> = { PFM: 'Pelvik taban', FLUID: 'Sıvı', CAFFEINE: 'Kafein' }
+export const ORDER: Record<string, [string, Tone]> = { ACTIVE: ['Etkin', 'ok'], PATIENT_PAUSED: ['Hasta ara verdi', 'warn'], CLINICAL_HOLD: ['Klinik bekletme', 'warn'], ENDED: ['Sona erdi', 'neutral'] }
+export const SKILL: Record<string, string> = { PFM_CONTRACTION: 'Pelvik taban kasılması', ADJ_SIT: 'Sabit yüzeye oturma', ADJ_TOES: 'Ayak parmaklarını kıvırma', ADJ_HEEL: 'Oturarak topuğu bastırma', ADJ_CROSS: 'Oturarak bacak çaprazlama' }
+export const EVENT: Record<string, string> = { VOID: 'İşeme', FLUID: 'Sıvı', LEAK: 'İdrar kaçırma', SLEEP_START: 'Ana uyku başlangıcı', SLEEP_END: 'Ana uyku sonu' }
+export const ANSWER: Record<string, string> = { YES: 'Evet', PARTLY: 'Kısmen', NO: 'Hayır', UNSURE: 'Emin değilim', USED: 'Kullandı', COULD_NOT_USE: 'Kullanamadı', DID_NOT_USE: 'Kullanmadı' }
+export const answer = (v: string | null) => (v === null ? 'Yanıtsız' : ANSWER[v] ?? v)
+export const PURPOSE: Record<string, string> = { BASELINE: 'Başlangıç günlüğü', FINAL: 'Son günlük' }
+export const minutes = (n: number | null | undefined) => (n ? `${n} dk` : '—')

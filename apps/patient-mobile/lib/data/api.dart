@@ -1,0 +1,55 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'commands.g.dart';
+
+/// The server answered and refused. Never retried automatically.
+class ApiException implements Exception {
+  const ApiException(this.status, this.code, [this.details]);
+  final int status;
+  final String code;
+  final Object? details;
+}
+
+/// No answer was received, so the outcome is unknown. Safe to retry with the same key.
+class OfflineException implements Exception {
+  const OfflineException();
+}
+
+class Api {
+  Api(this.baseUrl, {http.Client? client, this.timeout = const Duration(seconds: 15)}) : _client = client ?? http.Client();
+  final String baseUrl;
+  final Duration timeout;
+  final http.Client _client;
+  String? token;
+
+  Future<Map<String, dynamic>> _send(String method, String path, {Map<String, dynamic>? body, String? key}) async {
+    final request = http.Request(method, Uri.parse('$baseUrl/api/v1$path'))..headers['content-type'] = 'application/json';
+    if (token != null) request.headers['authorization'] = 'Bearer $token';
+    if (key != null) request.headers['idempotency-key'] = key;
+    if (body != null) request.body = jsonEncode(body);
+    final http.Response r;
+    try {
+      r = await http.Response.fromStream(await _client.send(request).timeout(timeout)).timeout(timeout);
+    } on Exception {
+      throw const OfflineException();
+    }
+    if (r.statusCode >= 500) throw const OfflineException();
+    final Object? data;
+    try {
+      data = jsonDecode(utf8.decode(r.bodyBytes));
+    } on FormatException {
+      throw const OfflineException();
+    }
+    if (r.statusCode >= 400) throw ApiException(r.statusCode, data is Map ? '${data['error']}' : 'BAD_REQUEST', data is Map ? data['details'] : null);
+    // the simulation query is a list; everything else is an object
+    return data is Map<String, dynamic> ? data : {'items': data};
+  }
+
+  Future<Map<String, dynamic>> login(String subject, String code) => _send('POST', '/auth/session', body: {'subject': subject, 'code': code, 'client': 'mobile', 'role': 'PATIENT'});
+  Future<Map<String, dynamic>> inviteChallenge(String code, String channel) => _send('POST', '/auth/invite/challenge', body: {'code': code, 'channel': channel});
+  Future<Map<String, dynamic>> inviteComplete({required String code, required String challengeId, required String otp, required String password}) => _send('POST', '/auth/invite/complete', body: {'code': code, 'challengeId': challengeId, 'otp': otp, 'password': password});
+  Future<void> logout() => _send('POST', '/auth/logout', body: const {});
+  Future<Map<String, dynamic>> get(String path) => _send('GET', path);
+  Future<Map<String, dynamic>> run(String episodeId, Command c, String key) => _send('POST', '/episodes/$episodeId${c.path}', body: c.body, key: key);
+}

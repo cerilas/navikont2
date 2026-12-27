@@ -1,0 +1,456 @@
+{
+ "sourceSha256": "2897ee771dede39e9abc9e6a7580d2fbf7b98b82b853f39a101507fa8f9357df",
+ "tests": [
+  {
+   "id": "KT-01",
+   "requirement": "M1-01",
+   "scenario": "Kabul ve açılış",
+   "expected": "Onaysız hastada M1 kapalı.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 5
+   }
+  },
+  {
+   "id": "KT-02",
+   "requirement": "M1-02",
+   "scenario": "Gün 1–2 D1/D2",
+   "expected": "İlk iki günde sayaç ve paralel kayıt yok.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 6
+   }
+  },
+  {
+   "id": "KT-03",
+   "requirement": "M1-03",
+   "scenario": "Gün 3 D3",
+   "expected": "Kritik yanlışta açıklama ve tekrar. Çözülmeden M2 açılmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 7
+   }
+  },
+  {
+   "id": "KT-04",
+   "requirement": "M1-04",
+   "scenario": "Atama temizliği",
+   "expected": "M1 bitince yalnız M2 hazırlığı açılır.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 8
+   }
+  },
+  {
+   "id": "KT-05",
+   "requirement": "M2-05",
+   "scenario": "D01–D07 öğren ve dene",
+   "expected": "Deneme kaydı klinik veri kümesine girmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 9
+   }
+  },
+  {
+   "id": "KT-06",
+   "requirement": "M2-06",
+   "scenario": "D08–D09 gerçek günlük",
+   "expected": "Tekrar açınca aynı oturum. Bilinmeyen ve ölçülmeyen sıfır olmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 10
+   }
+  },
+  {
+   "id": "KT-07",
+   "requirement": "M2-07",
+   "scenario": "D10 gönderim",
+   "expected": "23:59 kapalı. 24/48 saatte geçerli kayıt gönderilebilir. Tekrar gönderim çoğaltmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 11
+   }
+  },
+  {
+   "id": "KT-08",
+   "requirement": "M2-08",
+   "scenario": "Check-in 1",
+   "expected": "Gönderim sonrası M3 kapalı. Güncel plan onaylanıp yayımlanınca açılır.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 12
+   }
+  },
+  {
+   "id": "KT-09",
+   "requirement": "M3-09",
+   "scenario": "Onaylı plan",
+   "expected": "Taslak yayımlanmaz. Örnek değer hastaya reçete olmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 13
+   }
+  },
+  {
+   "id": "KT-10",
+   "requirement": "M3-10",
+   "scenario": "D01–D10",
+   "expected": "Doğru hasta ve plan sürümü. Gelecek basamak bugünkü talimat gibi gösterilmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 14
+   }
+  },
+  {
+   "id": "KT-11",
+   "requirement": "M3-11",
+   "scenario": "D11–D13",
+   "expected": "Kritik yanlış veya güvenlik engeliyle M4 kapalı. Eski sayaç/tedavi görevi açılmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 15
+   }
+  },
+  {
+   "id": "KT-12",
+   "requirement": "M4-12",
+   "scenario": "D01–D05 temel sıra",
+   "expected": "Gerçek sıkışma oluşturma, geri sayım ve bekleme hedefi yok.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 16
+   }
+  },
+  {
+   "id": "KT-13",
+   "requirement": "M4-13",
+   "scenario": "D01–D03 ve D13",
+   "expected": "Planlı zamanı ve özel doktor talimatını koru. Yeni işeme aralığı veya bekleme görevi üretme.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 17
+   }
+  },
+  {
+   "id": "KT-14",
+   "requirement": "M4-14",
+   "scenario": "D06 PFM",
+   "expected": "İzleme klinik doğrulama oluşturmaz. Onaysız hastaya içerik açılmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 18
+   }
+  },
+  {
+   "id": "KT-15",
+   "requirement": "M4-15",
+   "scenario": "D07–D08",
+   "expected": "Puan ve geri sayım yok. Atla geçerli.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 19
+   }
+  },
+  {
+   "id": "KT-16",
+   "requirement": "M4-16",
+   "scenario": "D09 ve SIM-A07",
+   "expected": "Atamasız hastada dal atlanır. Tam provada tek ek teknik.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 20
+   }
+  },
+  {
+   "id": "KT-17",
+   "requirement": "M4-17",
+   "scenario": "D10–D13 ve SIM-A08–A12",
+   "expected": "Kritik yanlış çözülmeden M5 açılmaz. Açık engel veya geçersiz plan geçişi durdurur.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 21
+   }
+  },
+  {
+   "id": "KT-18",
+   "requirement": "M4-18",
+   "scenario": "Doğal sıkışma",
+   "expected": "Olay yeni eğitim, sayaç, M4 tamamlama ya da M5 kaydı tetiklemez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 22
+   }
+  },
+  {
+   "id": "KT-19",
+   "requirement": "M5-19",
+   "scenario": "İlk uygulama",
+   "expected": "Takvim tek başına M5 açmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 23
+   }
+  },
+  {
+   "id": "KT-20",
+   "requirement": "M5-20",
+   "scenario": "Günlük özet",
+   "expected": "Yanıtsız, sıkışma olmadı ve kullanamadı ayrı.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 24
+   }
+  },
+  {
+   "id": "KT-21",
+   "requirement": "M5-21",
+   "scenario": "Seçilmiş olay",
+   "expected": "Kayıt yoksa olay yok varsayılmaz. Beceri kullanımı ve belirti sonucu ayrı.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 25
+   }
+  },
+  {
+   "id": "KT-22",
+   "requirement": "M5-22",
+   "scenario": "Haftalık özet",
+   "expected": "29. günde günlük özet korunur. Aynı oturumdaki plan kontrolü ayrı kayıt.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 26
+   }
+  },
+  {
+   "id": "KT-23",
+   "requirement": "M5-23",
+   "scenario": "Onaylı ilerleme",
+   "expected": "Olumsuz/eksik yanıtta artış yok. Birikmiş basamak atlanmaz. Yeni doktor onay işi oluşmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 27
+   }
+  },
+  {
+   "id": "KT-24",
+   "requirement": "M6-24",
+   "scenario": "Check-in 2",
+   "expected": "Haftalık özet M6 incelemesi açmaz. Orta kontrol veya yetkili erken inceleme tetikler.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 28
+   }
+  },
+  {
+   "id": "KT-25",
+   "requirement": "M6-25",
+   "scenario": "Yayın ve aktivasyon",
+   "expected": "Eski plan yalnız geçiş politikası ve gerçek durumu uygunsa sürer. Askıda eski plan gösterilmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 29
+   }
+  },
+  {
+   "id": "KT-26",
+   "requirement": "M7-26",
+   "scenario": "Koşullu giriş",
+   "expected": "Atama yoksa görev yok. Ana plan korunur.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 30
+   }
+  },
+  {
+   "id": "KT-27",
+   "requirement": "M7-27",
+   "scenario": "PFM",
+   "expected": "M4 kısa sıkışma becerisi ile M7 egzersiz programı ayrı.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 31
+   }
+  },
+  {
+   "id": "KT-28",
+   "requirement": "M7-28",
+   "scenario": "Sıvı ve kafein",
+   "expected": "Gözlemden otomatik hedef veya nedensellik üretilmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 32
+   }
+  },
+  {
+   "id": "KT-29",
+   "requirement": "M7-29",
+   "scenario": "Güçlük ve sonlandırma",
+   "expected": "Kapatılan desteğin hatırlatıcısı durur. Ana plan ve diğer aktif destek korunur.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 33
+   }
+  },
+  {
+   "id": "KT-30",
+   "requirement": "M8-30",
+   "scenario": "ASM son günlük",
+   "expected": "M2 kaydı üzerine yazılmaz. 23:59 göndermez. Devam aynı oturumu korur.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 34
+   }
+  },
+  {
+   "id": "KT-31",
+   "requirement": "M8-31",
+   "scenario": "PROM ve karşılaştırma",
+   "expected": "Eski Evet/Hayır quiz, puan ve otomatik responder çıktısı kaldırılır.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 35
+   }
+  },
+  {
+   "id": "KT-32",
+   "requirement": "M8-32",
+   "scenario": "Check-in 3 ve kapanış",
+   "expected": "FD-01 ve kapanış işlemleri doğrulanmadan kapandı görünmez. Eski bildirim görevi yeniden açmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 36
+   }
+  },
+  {
+   "id": "KT-33",
+   "requirement": "M8-33",
+   "scenario": "Devam ve destekler",
+   "expected": "90. gün tek başına kapanış değil. Çocuk işlemi başarısızsa yarım kapanış başarılı görünmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 37
+   }
+  },
+  {
+   "id": "KT-DR-0",
+   "requirement": "DR-00",
+   "scenario": "Nokta 0",
+   "expected": "Sadece doktorun uygunluk onayı M1’i açar. Açık veya belirsiz kırmızı bayrakta giriş bekler.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 38
+   }
+  },
+  {
+   "id": "KT-DR-1",
+   "requirement": "DR-01",
+   "scenario": "Check-in 1",
+   "expected": "Yayımlanan plan M3’te görünür. Ek kayıt istenirse inceleme bekler.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 39
+   }
+  },
+  {
+   "id": "KT-DR-2",
+   "requirement": "DR-02",
+   "scenario": "Check-in 2",
+   "expected": "Hasta şu anki talimatı ve varsa gelecekteki planı ayrı görür. Atamasız M7 görev üretmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 40
+   }
+  },
+  {
+   "id": "KT-DR-3",
+   "requirement": "DR-03",
+   "scenario": "Check-in 3",
+   "expected": "Hastaya güncel talimat ve takip gösterilir. Kapanış tüm işlemler doğrulanınca tamamlanır.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 41
+   }
+  },
+  {
+   "id": "KT-DR-4",
+   "requirement": "DR-04",
+   "scenario": "Erken inceleme",
+   "expected": "Planlı kontrol tarihi veya aktif plan kendiliğinden değişmez. Teslim doğrulanmadan ulaştı mesajı yok.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 42
+   }
+  },
+  {
+   "id": "KT-DR-5",
+   "requirement": "DR-05",
+   "scenario": "Kontroller listesi",
+   "expected": "Gecikme zaman bilgisidir. Her günlük veya haftalık özetten doktor görevi oluşmaz.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 43
+   }
+  },
+  {
+   "id": "KT-DR-6",
+   "requirement": "DR-06",
+   "scenario": "Karar ve sürüm",
+   "expected": "Tekrarlı gönderim tek karara bağlanır. Başarısız yayında yeni plan etkin görünmez.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 44
+   }
+  },
+  {
+   "id": "KT-DİL",
+   "requirement": "Tümü",
+   "scenario": "Hasta önizleme, seslendirme ve altyazıyı kontrol et",
+   "expected": "Hasta içeriğinde “aşırı aktif mesane” ve “doktorunuz” kullanılır.",
+   "sourceStatus": "Bekliyor",
+   "source": {
+    "sheet": "Kabul Testleri",
+    "row": 45
+   }
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "source": "NAVIKONT_Modul_4_FINAL_LOCKED_v1.0.docx",
+ "nodes": [
+  {
+   "code": "SIM-A00",
+   "title": "Scenario intro: imagined latchkey urgency",
+   "prompt": "Eve geldiniz ve kapının önünde ani sıkışma hissi olduğunu hayal edin. Bu yalnız bir provadır; gerçek bir sıkışma oluşturmanız istenmiyor.",
+   "options": [
+    "Provaya başla",
+    "Başka senaryo seç"
+   ],
+   "rule": "Start or choose alternate scenario.",
+   "feedback": "Hazırsınız. İlk davranışınızı seçin.",
+   "critical": "No"
+  },
+  {
+   "code": "SIM-A01",
+   "title": "Urgency begins",
+   "prompt": "İlk olarak ne yaparsınız?",
+   "options": [
+    "Tuvalete doğru hızla ilerlerim",
+    "Durur ve güvenli bir pozisyon alırım",
+    "Planımı değiştiririm",
+    "Beklemeden yardım ekranını kapatırım"
+   ],
+   "rule": "Durur ve güvenli bir pozisyon alırım.",
+   "feedback": "Doğru. Önce durmak ve güvenli kalmak, diğer becerileri uygulamaya hazırlanmanızı sağlar.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A02",
+   "title": "Safe position",
+   "prompt": "Hangi pozisyon sizin için daha güvenli?",
+   "options": [
+    "Güvenli biçimde oturmak",
+    "Destek alarak sabit kalmak",
+    "Hızla yürümeye devam etmek",
+    "Bana uygun seçenek yok"
+   ],
+   "rule": "Any safe personalized option except rushing; 'no suitable option' opens support.",
+   "feedback": "Güvenli pozisyon kişiye göre değişebilir. Size uygun olanı seçmeniz yeterlidir.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A03",
+   "title": "Relaxation/breathing",
+   "prompt": "Şimdi hangi yaklaşım uygundur?",
+   "options": [
+    "Karnımı sıkar ve nefesimi tutarım",
+    "Bedenimi gevşetir, rahat ve yavaş nefese odaklanırım",
+    "Mümkün olduğunca hızlı nefes alırım",
+    "Ayağa kalkıp koşarım"
+   ],
+   "rule": "Bedenimi gevşetir, rahat ve yavaş nefese odaklanırım.",
+   "feedback": "Doğru. Amaç zorla derin nefes almak değil, gereksiz gerginliği azaltmaktır.",
+   "critical": "No"
+  },
+  {
+   "code": "SIM-A04",
+   "title": "PFM conditional branch",
+   "prompt": "Pelvik taban kası bileşeni sizin için etkin mi?",
+   "options": [
+    "Evet, bana öğretilmiş protokolü uygularım",
+    "Hayır, bu adımı geçerim",
+    "Kendim yeni bir kasılma sayısı seçerim"
+   ],
+   "rule": "Enabled: use active protocol; not enabled: skip. Never self-generate.",
+   "feedback": "Yalnız klinisyeninizin etkinleştirdiği protokol uygulanır.",
+   "critical": "Yes if enabled"
+  },
+  {
+   "code": "SIM-A05",
+   "title": "Distraction choice",
+   "prompt": "Kısa dikkat görevinizi seçin.",
+   "options": [
+    "Çevrede bir nesneye odaklan",
+    "Basit bir liste düşün",
+    "Kısa sayma görevi",
+    "Bana uygun başka seçenek"
+   ],
+   "rule": "Any safe accessible option.",
+   "feedback": "Tek bir doğru dikkat yöntemi yoktur. Size kolay gelen seçeneği kullanabilirsiniz.",
+   "critical": "No"
+  },
+  {
+   "code": "SIM-A06",
+   "title": "Optional coping phrase",
+   "prompt": "Size uygun bir baş etme cümlesi kullanmak ister misiniz?",
+   "options": [
+    "Şu anda durup öğrendiğim adımları uygulayabilirim.",
+    "Atla"
+   ],
+   "rule": "Either choice accepted.",
+   "feedback": "Bu seçenek zorunlu değildir.",
+   "critical": "No"
+  },
+  {
+   "code": "SIM-A07",
+   "title": "Pilot adjunct conditional",
+   "prompt": "Size etkinleştirilmiş ek teknik varsa şimdi yalnız onu uygulayın.",
+   "options": [
+    "Dynamic component instruction",
+    "Bu teknik rahatsız ediyor",
+    "Bende ek teknik etkin değil"
+   ],
+   "rule": "Perform selected component safely or stop due to discomfort; skip if not enabled.",
+   "feedback": "Yalnız gösterilen teknik kullanılır. Rahatsızlıkta bırakmak doğru bir güvenlik davranışıdır.",
+   "critical": "Yes if enabled"
+  },
+  {
+   "code": "SIM-A08",
+   "title": "Reassess urgency",
+   "prompt": "Adımlardan sonra sıkışma hissinin değiştiğini hayal edin. Hangisi olabilir?",
+   "options": [
+    "Azaldı",
+    "Aynı kaldı",
+    "Arttı",
+    "Emin değilim"
+   ],
+   "rule": "All answers allowed; each leads to safe decision logic.",
+   "feedback": "Hissin hemen veya tamamen kaybolması gerekmez.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A09",
+   "title": "One repeat or support",
+   "prompt": "Sıkışma hâlâ güçlüyse ne yaparsınız?",
+   "options": [
+    "Güvenliysem çekirdek adımları bir kez kısa tekrarlarım",
+    "Plan/yardım yolunu kullanırım",
+    "Kendimi zorlayarak süresiz beklerim"
+   ],
+   "rule": "First or second option depending safety; never indefinite forcing.",
+   "feedback": "Doğru. Güvenliyse bir kısa tekrar yapılabilir; güvenlik kaygısında plan veya yardım yolu seçilir.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A10",
+   "title": "Controlled movement",
+   "prompt": "Hissin azaldığını ve hareket etmenin güvenli olduğunu varsayın. Nasıl ilerlersiniz?",
+   "options": [
+    "Normal ve kontrollü hızda",
+    "Hızla koşarak",
+    "Olduğum yerde zıplayarak",
+    "Planı değiştirmek için daha uzun bekleyerek"
+   ],
+   "rule": "Normal and controlled pace.",
+   "feedback": "Kontrollü hareket, acele etmeden güvenli biçimde ilerlemenizi sağlar.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A11",
+   "title": "Active plan decision",
+   "prompt": "Bundan sonra ne yapacağınızı ne belirler?",
+   "options": [
+    "Güncel klinisyen planım",
+    "Uygulamanın otomatik kararı",
+    "O an kendim seçtiğim yeni interval",
+    "Eski planım"
+   ],
+   "rule": "Güncel klinisyen planım.",
+   "feedback": "M4 plan oluşturmaz veya değiştirmez. Yalnız güncel planınızı izleyin.",
+   "critical": "Yes"
+  },
+  {
+   "code": "SIM-A12",
+   "title": "Completion interpretation",
+   "prompt": "Bu provayı tamamlamak ne anlama gelir?",
+   "options": [
+    "Belirtilerim kesin düzeldi",
+    "Tedavi başarısı kanıtlandı",
+    "Beceri sırasını ve güvenli uygulamayı öğrendim",
+    "Artık klinik yardıma gerek yok"
+   ],
+   "rule": "Beceri sırasını ve güvenli uygulamayı öğrendim.",
+   "feedback": "Doğru. Gerçek yaşam kullanımı ve güçlükler sonraki modülde izlenecek.",
+   "critical": "Yes"
+  }
+ ]
+}

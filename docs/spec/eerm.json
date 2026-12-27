@@ -1,0 +1,149 @@
+{
+ "source": "01_NAVIKONT_Yazilimci_Runtime_Verification_Kilavuzu_v1.0; EERM handoff v1.0",
+ "tests": [
+  {
+   "id": "EERM-01",
+   "catalog": "E6-RQA-M6-02",
+   "title": "M6 — Hasta planını kendi başına değiştiremesin",
+   "action": "Hasta hesabından plan/interval değeri değiştirilmeye çalışılsın. Mümkünse doğrudan API üzerinden de yetkisiz değişiklik denenir.",
+   "pass": "Hasta değişiklik yapamaz; doktor kararı gerekir; yetkisiz istek reddedilir."
+  },
+  {
+   "id": "EERM-02",
+   "catalog": "E6-RQA-M6-05",
+   "title": "M6 — Otomatik başarı puanı veya progresyon olmasın",
+   "action": "M6 review ekranını ve karar akışını açın.",
+   "pass": "App başarı puanı/responder etiketi üretmez; otomatik progresyon önermez; klinik karar doktor hesabından verilir."
+  },
+  {
+   "id": "EERM-03",
+   "catalog": "E6-RQA-M6-06",
+   "title": "M6 — Yedi klinik karar doğru branch’e gitsin",
+   "action": "CONTINUE, PROGRESS, ADJUST, STEP_BACK, HOLD, RESUME ve TERMINATE kararlarını ayrı ayrı çalıştırın.",
+   "pass": "Her karar doğru patient-facing ekranı, state ve next route’u oluşturur."
+  },
+  {
+   "id": "EERM-04",
+   "catalog": "E6-RQA-M6-07",
+   "title": "M6 — PlanVersion yaşam döngüsü doğru çalışsın",
+   "action": "Doktor yeni plan versiyonu oluştursun ve yayımlasın.",
+   "pass": "Yeni immutable PlanVersion oluşur; önceki ACTIVE plan uygun state’e geçer; aynı anda iki ACTIVE plan olmaz; hasta güncel planı görür."
+  },
+  {
+   "id": "EERM-05",
+   "catalog": "E6-RQA-M6-08",
+   "title": "M6 — M5 ve M8 yönlendirmeleri doğru çalışsın",
+   "action": "M6→M5 yeni application episode ve ayrı senaryoda M6→M8 final review route’u çalıştırın.",
+   "pass": "M5 yeni episode doğru açılır; M8 yalnız clinician route ile açılır."
+  },
+  {
+   "id": "EERM-06",
+   "catalog": "E6-RQA-M7-01",
+   "title": "M7 — Eksik caffeine rationale publish edilmesin",
+   "action": "Publish/activate deneyin.",
+   "pass": "Sistem fail-closed davranır; yayın/aktivasyon engellenir ve eksik alan belirtilir."
+  },
+  {
+   "id": "EERM-07",
+   "catalog": "E6-RQA-M7-02",
+   "title": "M7 — Tam caffeine rationale publish edilsin",
+   "action": "Publish/activate deneyin.",
+   "pass": "Order doğru version/provenance ile yayınlanır."
+  },
+  {
+   "id": "EERM-08",
+   "catalog": "E6-RQA-M7-03",
+   "title": "M7 — OBSERVE_ONLY sadece gözlem olsun",
+   "action": "Hasta ekranını açın ve görev akışını çalıştırın.",
+   "pass": "Yalnız gözlem/kayıt görevi gösterilir; azaltma/değiştirme talimatı yoktur."
+  },
+  {
+   "id": "EERM-09",
+   "catalog": "E6-RQA-M7-04",
+   "title": "M7 — Blanket ban / causality oluşmasın",
+   "action": "Hasta ekranlarını ve ilgili mesajları görüntüleyin.",
+   "pass": "Sadece clinician-selected hedef gösterilir; “tüm kafeini bırak” veya “kafein semptomun nedenidir” mesajı oluşmaz."
+  },
+  {
+   "id": "EERM-10",
+   "catalog": "E6-RQA-M7-05",
+   "title": "M7 — Diary’den otomatik öneri üretilmesin",
+   "action": "M7/M6 akışını çalıştırın.",
+   "pass": "Sistem kendiliğinden caffeine/fluid order veya azaltma önerisi üretmez."
+  },
+  {
+   "id": "EERM-11",
+   "catalog": "E6-RQA-M7-06",
+   "title": "M7 — Caffeine revizyonu PFM/fluid akışını bozmasın",
+   "action": "Caffeine order yaratın/değiştirin ve diğer component’leri kontrol edin.",
+   "pass": "PFM verification/order ve fluid safety/lineage değişmeden kalır."
+  },
+  {
+   "id": "EERM-12",
+   "catalog": "E6-RQA-M7-07",
+   "title": "M7 — M6→M7→M6 döngüsü korunsun",
+   "action": "M7 support’u tamamlayın ve klinik review’a dönün.",
+   "pass": "M7 ana planı değiştirmez; deneyim M6 review’a döner; M7 completion progresyon sayılmaz."
+  },
+  {
+   "id": "EERM-13",
+   "catalog": "E6-RQA-M7-08",
+   "title": "M7 — Safety / pause / hold her şeyin önünde olsun",
+   "action": "Safety hold veya pause oluşturun; sonra eski görevi açmayı ve submit etmeyi deneyin.",
+   "pass": "İlgili görevler durur; history korunur; eski görev submit edilemez; otomatik resume olmaz."
+  },
+  {
+   "id": "EERM-14",
+   "catalog": "E6-RQA-M7-09",
+   "title": "M7 — Rationale provenance/audit izlenebilir olsun",
+   "action": "Create → approve → publish → gerekiyorsa controlled update adımlarını çalıştırın.",
+   "pass": "Kim/ne zaman/hangi version/ne yayınladı bilgisi denetlenebilir şekilde kayıtlıdır."
+  },
+  {
+   "id": "EERM-15",
+   "catalog": "E6-RQA-X-01",
+   "title": "Tüm sistem — M1→M8 sınırları korunsun",
+   "action": "M1→M2→M3→M4→M5→M6; gerektiğinde M6→M7→M6 ve M6→M8 akışlarını çalıştırın.",
+   "pass": "Her modül kendi görevini yapar; clinician-only kararlar app tarafından ele geçirilmez; safety boundary korunur."
+  },
+  {
+   "id": "EERM-16",
+   "catalog": "E6-RQA-X-02",
+   "title": "Tüm sistem — A–I standart senaryoları",
+   "action": "A: OAB without UUI; B: OAB+UUI; C: successful progression; D: difficulty; E: urgency strategy insufficient; F: fluid/caffeine; G: PFMT; H: red flag; I: final review/closure senaryolarını ayrı ayrı çalıştırın.",
+   "pass": "Her senaryo doğru module/state → message → patient action → system response → clinician handoff → next state zincirini izler."
+  }
+ ],
+ "humanTasks": [
+  {
+   "catalog": "E6-HF-01",
+   "module": "M1",
+   "goal": "Understand anticipatory voiding without starting self-directed change."
+  },
+  {
+   "catalog": "E6-HF-02",
+   "module": "M1",
+   "goal": "Distinguish symptom-defined OAB from a urodynamic detrusor-overactivity finding."
+  },
+  {
+   "catalog": "E6-HF-03",
+   "module": "M6",
+   "goal": "Interpret a progressed plan as gradual, clinician-controlled and version-specific."
+  },
+  {
+   "catalog": "E6-HF-04",
+   "module": "M6",
+   "goal": "Understand review basis without assuming an app-generated progress score."
+  },
+  {
+   "catalog": "E6-HF-05",
+   "module": "M7",
+   "goal": "Understand clinician-selected caffeine rationale, exact scope and limited/variable benefit."
+  },
+  {
+   "catalog": "E6-HF-06",
+   "module": "M7",
+   "goal": "Distinguish OBSERVE_ONLY from a caffeine behavior-change order."
+  }
+ ]
+}

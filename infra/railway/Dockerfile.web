@@ -1,0 +1,14 @@
+# Build argument APP selects doctor-web or admin-web. Build context: repository root.
+FROM node:24.16.0-bookworm-slim AS build
+ARG APP
+WORKDIR /app
+RUN corepack enable
+COPY . .
+RUN pnpm install --frozen-lockfile && pnpm --filter "@navikont/$APP" build && mv "apps/$APP/dist" /site
+
+FROM node:24.16.0-bookworm-slim
+COPY --from=build /site /site
+COPY infra/web-server.mjs /web-server.mjs
+ENV WEB_ROOT=/site
+USER node
+CMD ["node", "/web-server.mjs"]

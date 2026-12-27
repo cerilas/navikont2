@@ -1,0 +1,534 @@
+[
+ {
+  "id": "M2-D07-Q1",
+  "module": 2,
+  "text": "Mesane günlüğünün temel amacı nedir?",
+  "options": [
+   "İşeme sayısını azaltmak",
+   "Belirtilerin kaydedilip klinisyene aktarılmasını sağlamak",
+   "Sıvı alımını kısıtlamak",
+   "Gece uyanmayı önlemek"
+  ],
+  "correct": 1,
+  "explanation": "Günlük, idrar yapma ve sıvı içme gibi olayları yaşandıkları zaman ve kaydedebildiğiniz ayrıntılarıyla doktorunuzun değerlendirmesine sunar. Bu aşama başlangıç durumunuzu gözlemlemek içindir.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #1"
+ },
+ {
+  "id": "M2-D07-Q2",
+  "module": 2,
+  "text": "Başlangıç günlüğünü tutarken aşağıdakilerden hangisini kendi kararınızla yapmamalısınız?",
+  "options": [
+   "Her işemeyi kaydetmek",
+   "Sıvı alımını kasıtlı olarak kısıtlamak",
+   "Kaçırma olaylarını kaydetmek",
+   "Uyku dönemini işaretlemek"
+  ],
+  "correct": 1,
+  "explanation": "Başlangıç günlüğü, her zamanki düzeninizi görmek içindir. Sırf kayıt tutuyorsunuz diye sıvı alımınızı azaltmanız veya idrarınızı ertelemeniz istenmez. Doktorunuzun size verdiği sıvı veya ilaç talimatlarına uymaya devam edin.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #2"
+ },
+ {
+  "id": "M2-D07-Q3",
+  "module": 2,
+  "text": "Başlangıç mesane günlüğü için hangi süre doğrudur?",
+  "options": [
+   "Yalnız birkaç saatlik kayıt yeterlidir",
+   "İki ayrı günden birkaç saat birleştirmek yeterlidir",
+   "Hedef aralıksız 72 saattir; en az 24 saatlik kayıt da tamamlanmış kabul edilir"
+  ],
+  "correct": 2,
+  "explanation": "Mümkünse aralıksız üç tam gün, yani 72 saat kayıt tutun. En az bir tam gün, yani 24 saatlik günlük de tamamlanmış kabul edilir. Doktorunuz kayıtları inceleyerek başlangıç planınızı değerlendirecektir.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #3"
+ },
+ {
+  "id": "M2-D07-Q4",
+  "module": 2,
+  "text": "İdrar yaptığınız miktarı ölçemediniz. En uygun işlem nedir?",
+  "options": [
+   "Yaklaşık bir sayı yazmak",
+   "Ölçülemedi seçmek",
+   "Olayı silmek"
+  ],
+  "correct": 1,
+  "explanation": "Ölçemediğiniz idrar miktarını tahmin etmeyin. Ölçülemedi seçeneğini kullanarak olayın kaydını koruyabilirsiniz.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #4"
+ },
+ {
+  "id": "M2-D07-Q5",
+  "module": 2,
+  "text": "Bir olayı daha sonra hatırladınız. Nasıl kaydedersiniz?",
+  "options": [
+   "Kaydı girdiğim zamanı olay zamanı olarak kullanırım",
+   "Daha önce oldu seçeneğiyle olay zamanını belirtirim",
+   "Hiç kaydetmem"
+  ],
+  "correct": 1,
+  "explanation": "Olay zamanı ile kaydı girdiğiniz zaman ayrı tutulur. Saati yaklaşık hatırlıyorsanız Saat yaklaşık, hatırlamıyorsanız Hatırlamıyorum seçeneğini kullanın. Kaydın sonradan eklenmesi hata veya başarısızlık değildir.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #5"
+ },
+ {
+  "id": "M2-D07-Q6",
+  "module": 2,
+  "text": "Günlüğün klinik değerlendirme için yeterli olup olmadığına kim karar verir?",
+  "options": [
+   "Navikont",
+   "Hasta",
+   "Doktor"
+  ],
+  "correct": 2,
+  "explanation": "Navikont kayıt süresi ve eksik alanlar gibi teknik bilgileri gösterir. Günlüğün klinik olarak yeterli olup olmadığına doktorunuz karar verir.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #6"
+ },
+ {
+  "id": "M2-D07-Q7",
+  "module": 2,
+  "text": "Bu modül ilaçlarınızla ilgili ne yapar?",
+  "options": [
+   "İlacı dördüncü gün başlatır",
+   "Dozu belirtilere göre değiştirir",
+   "İlaç değişikliği yapmaz; doktorunuzun talimatı geçerlidir"
+  ],
+  "correct": 2,
+  "explanation": "Bu modül ilaç başlatmaz, durdurmaz; ilacın dozunu veya kullanım zamanını değiştirmez. İlaçlarınızla ilgili doktorunuzun talimatını izleyin.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #7"
+ },
+ {
+  "id": "M2-D07-Q8",
+  "module": 2,
+  "text": "İdrarda görünür kan veya idrar yapamama olursa ne yapmalısınız?",
+  "options": [
+   "Yalnız günlüğe yazıp devam etmek",
+   "Klinik yardım veya yerel acil yardım yolunu kullanmak",
+   "Bir sonraki modülü beklemek"
+  ],
+  "correct": 1,
+  "explanation": "Bu durumda yalnız kayıt tutarak devam etmeyin; tanımlı sağlık yardımı yolunu kullanın. Uygulama belirtilerin nedenini belirlemez.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/521-524 #8"
+ },
+ {
+  "id": "M4-Q01",
+  "module": 4,
+  "text": "Ani sıkışma hissi hakkında hangi ifade doğrudur?",
+  "options": [
+   "Her zaman idrar kaçırma ile birlikte olur.",
+   "Ani başlayabilir ve idrar kaçırma olsa da olmasa da görülebilir.",
+   "Her zaman mesanenin tamamen dolu olduğunu gösterir.",
+   "Yalnız geceleri görülür."
+  ],
+  "correct": 1,
+  "explanation": "Ani sıkışma hissine idrar kaçırma eşlik edebilir; ancak her sıkışmada idrar kaçırma olmaz. Bu his tek başına mesanenin tamamen dolu olduğunu veya belirtinin nedenini göstermez.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/668 (q_M4-Q01)"
+ },
+ {
+  "id": "M4-Q02",
+  "module": 4,
+  "text": "Sıkışma hissi aniden geldiğinde ilk güvenli adım hangisidir?",
+  "options": [
+   "Tuvalete doğru hızla koşmak.",
+   "Planı kendi başınıza değiştirmek.",
+   "Durmak ve güvenli bir pozisyon almak.",
+   "Daha fazla sıvı içmek."
+  ],
+  "correct": 2,
+  "explanation": "Önce durmak ve güvenli bir pozisyon almak, sonraki becerileri uygulamaya hazırlanmanızı sağlar. Acele etmeyin; kişisel planınızı kendi başınıza değiştirmeyin.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/707 (q_M4-Q02)"
+ },
+ {
+  "id": "M4-Q03",
+  "module": 4,
+  "text": "Aşağıdakilerden hangisi öğrendiğiniz beceri sırasına uygundur?",
+  "options": [
+   "Karın kaslarını sıkmak ve nefesi tutmak.",
+   "Bedeninizi gevşetmek, rahat nefese odaklanmak ve kısa bir dikkat görevi seçmek.",
+   "Sıkışmayı tamamen yok saymak.",
+   "Kendinizi zorlayarak mümkün olduğunca uzun beklemek."
+  ],
+  "correct": 1,
+  "explanation": "Bedeninizi gevşetmek, rahat nefes almak ve kısa bir dikkat görevi seçmek öğrendiğiniz beceriler arasındadır. Nefesinizi tutmayın, belirtilerinizi yok saymayın ve kendinizi zorlayarak beklemeyin.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/746 (q_M4-Q03)"
+ },
+ {
+  "id": "M4-Q04",
+  "module": 4,
+  "text": "Pelvik taban kası becerisiyle ilgili hangi ifade doğrudur?",
+  "options": [
+   "Her hasta aynı sayıda hızlı kasılma yapmalıdır.",
+   "Uygulama, hastanın günlüğüne bakarak kendiliğinden bir kasılma yöntemi seçer.",
+   "Yalnız doktorun etkinleştirdiği ve hastaya öğretilmiş yöntem uygulanır.",
+   "Kasılma ne kadar güçlü olursa o kadar güvenlidir."
+  ],
+  "correct": 2,
+  "explanation": "Bu beceri, doğru kasılmayı yapabildiğiniz doğrulandıktan sonra, doktorunuzun etkinleştirdiği ve size öğretilen biçimde kullanılır. Uygulama kendiliğinden kasılma sayısı veya yöntem belirlemez.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/785 (q_M4-Q04)"
+ },
+ {
+  "id": "M4-Q05",
+  "module": 4,
+  "text": "Bir ek teknik sizin için etkinleştirilmişse en doğru yaklaşım hangisidir?",
+  "options": [
+   "Gösterilmeyen başka teknikleri de aynı anda denemek.",
+   "Ağrı veya dengesizlik olsa da sürdürmek.",
+   "Yalnız gösterilen tekniği güvenli biçimde uygulamak ve rahatsızlıkta bırakmak.",
+   "Kesin etkili olduğunu kabul etmek."
+  ],
+  "correct": 2,
+  "explanation": "Yalnız sizin için etkinleştirilmiş tekniği, gösterilen biçimde uygulayın; rahatsızlıkta bırakın. Bir tekniğin araştırma veya klinik değerlendirme kapsamında sunulması, kesin etkili olduğu anlamına gelmez.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/818 (q_M4-Q05)"
+ },
+ {
+  "id": "M4-Q06",
+  "module": 4,
+  "text": "Sıkışma hissi belirli bir süre içinde azalmazsa ne düşünmelisiniz?",
+  "options": [
+   "Beceriyi yanlış yaptığınız kesindir.",
+   "Tedaviniz başarısızdır.",
+   "Süre kişiden kişiye değişebilir; güvenli sonraki adımı seçmelisiniz.",
+   "Planı hemen artırmalısınız."
+  ],
+  "correct": 2,
+  "explanation": "Sıkışmanın azalması için sabit bir süre yoktur. Hissin hemen veya tamamen azalmaması, başarısız olduğunuz anlamına gelmez. Hissi yeniden değerlendirin; doktorunuzun güncel planına uygun sonraki adımı veya yardım yolunu seçin.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/862 (q_M4-Q06)"
+ },
+ {
+  "id": "M4-Q07",
+  "module": 4,
+  "text": "Sıkışma azaldıktan sonra ne yapmalısınız?",
+  "options": [
+   "Her durumda hemen tuvalete gitmek.",
+   "Her durumda tuvalete gitmemek.",
+   "Güvenliyse kontrollü hareket etmek ve güncel klinisyen planını izlemek.",
+   "İşeme aralığını kendi başınıza değiştirmek."
+  ],
+  "correct": 2,
+  "explanation": "Sonraki adımınızı doktorunuzun güncel planı belirler. Sıkışmanın azalması, tek başına tuvalete gitme veya gitmeme talimatı değildir. Güvenliyse kontrollü hareket edin; işeme aralığınızı kendi başınıza değiştirmeyin.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/900 (q_M4-Q07)"
+ },
+ {
+  "id": "M4-Q08",
+  "module": 4,
+  "text": "Modül 4’ü tamamlamak ne anlama gelir?",
+  "options": [
+   "Belirtileriniz kesin azalmıştır.",
+   "Tedavi başarısı kanıtlanmıştır.",
+   "Beceri eğitimini ve güvenli provayı tamamladınız; gerçek yaşam kullanımı sonraki aşamada izlenecektir.",
+   "Artık klinik yardım gerekmez."
+  ],
+  "correct": 2,
+  "explanation": "Modül 4’ü tamamlamak, beceri eğitimini ve güvenli provayı tamamlamak anlamına gelir. Bu, belirtilerinizin azaldığını veya tedavi başarısını kanıtlamaz; klinik değerlendirme ve yardım gereksiniminiz sürebilir.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "Kaynak Ekran Metinleri/933 (q_M4-Q08)"
+ },
+ {
+  "id": "M1-D3-Q01",
+  "module": 1,
+  "text": "Tedavi sürecinde hastanın görevi hangisidir?",
+  "options": [
+   "Kendi tedavi planını oluşturmak",
+   "İşeme aralığını istediği zaman değiştirmek",
+   "Kayıtlarını mümkün olduğunca doğru yapmak ve güçlükleri bildirmek",
+   "Belirti nedenini kendisi belirlemek"
+  ],
+  "correct": 2,
+  "explanation": "Hasta deneyimini paylaşır, kayıt yapar ve güncel planı uygular. Tanı ve plan değişikliği klinik ekibin sorumluluğundadır.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q02",
+  "module": 1,
+  "text": "Tedavi planını kim oluşturur ve gerektiğinde değiştirir?",
+  "options": [
+   "Navikont",
+   "Teknik destek",
+   "Klinik ekip",
+   "Hasta kendi kendine"
+  ],
+  "correct": 2,
+  "explanation": "Plan klinik değerlendirmeyle klinik ekip tarafından yönetilir. Navikont planı yalnız gösterir; oluşturmaz veya değiştirmez.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q03",
+  "module": 1,
+  "text": "Navikont aşağıdakilerden hangisini yapmaz?",
+  "options": [
+   "Onaylı eğitim sunmak",
+   "Kayıt desteği vermek",
+   "Güncel planı göstermek",
+   "Belirtilere bakarak tanı koymak"
+  ],
+  "correct": 3,
+  "explanation": "Navikont tanı koymaz. Eğitim ve kayıt desteği sağlar; klinik yorum yapmaz.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q04",
+  "module": 1,
+  "text": "Uygulamaya giriş yapamıyorsunuz. Hangi yardım yolu uygundur?",
+  "options": [
+   "Teknik destek",
+   "Acil sağlık hizmeti",
+   "Planı değiştirmek",
+   "Yeni ilaç başlamak"
+  ],
+  "correct": 0,
+  "explanation": "Giriş, şifre ve ekran sorunları teknik destek alanıdır. Teknik destek klinik tavsiye vermez.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q05",
+  "module": 1,
+  "text": "İdrarınızda görünür kan fark ettiniz. Ne yapmalısınız?",
+  "options": [
+   "Bir sonraki modülü beklemek",
+   "Uygulamanın yorumunu beklemek",
+   "Tanımlı klinik yardım yolunu kullanmak",
+   "Planı kendiniz değiştirmek"
+  ],
+  "correct": 2,
+  "explanation": "Yeni ve kaygı verici belirti klinik değerlendirme gerektirir. Uygulama neden belirlemez veya güvence vermez.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q06",
+  "module": 1,
+  "text": "Bir gün görevleri tamamlayamadınız. En uygun yaklaşım hangisidir?",
+  "options": [
+   "Programın başarısız olduğunu düşünmek",
+   "Eksik kayıtları tahmin etmek",
+   "Kaldığınız yerden devam etmek ve güçlük sürerse yardım istemek",
+   "Planı hızlandırmak"
+  ],
+  "correct": 2,
+  "explanation": "Bir aksama başarısızlık değildir. Eksik veriyi tahmin etmeyin veya planı kendi başınıza değiştirmeyin.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M1-D3-Q07",
+  "module": 1,
+  "text": "Modül 1’i tamamlamak ne anlama gelir?",
+  "options": [
+   "Belirtileriniz düzeldi",
+   "Tedavi kesin başarılı olacak",
+   "Temel klinik eğitimi tamamladınız ve sonraki aşamaya hazırlandınız",
+   "Artık klinisyen değerlendirmesi gerekmez"
+  ],
+  "correct": 2,
+  "explanation": "M1 tamamlanması terapötik hazırlığı gösterir. Modül tamamlama klinik başarı değildir.",
+  "critical": true,
+  "answerKeyStatus": "DERIVED_UNCONFIRMED",
+  "source": "Navikont_Modul_1_TAM_DIJITAL_URETIM_CALISMA_PAKETI_v1.1.docx §5.9"
+ },
+ {
+  "id": "M3-TB01",
+  "module": 3,
+  "text": "Kişisel başlangıç planınızı kim oluşturdu?",
+  "options": [
+   "Navikont başlangıç günlüğümü otomatik hesaplayarak oluşturdu.",
+   "Teknik destek oluşturdu.",
+   "Doktorum başlangıç günlüğümü, klinik değerlendirmemi ve hedeflerimi dikkate alarak oluşturdu.",
+   "Plan bütün hastalar için önceden hazırlanmıştı.",
+   "Emin değilim."
+  ],
+  "correct": 2,
+  "explanation": "Plan doktor tarafından oluşturulur ve onaylanır; Navikont plan üretmez.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB02",
+  "module": 3,
+  "text": "Aşağıdakilerden hangisi kullanmanız gereken güncel plandır?",
+  "options": [
+   "‘Eski plan — uygulamayın’ olarak işaretlenmiş sürüm",
+   "‘Güncel plan’ etiketi bulunan aktif sürüm",
+   "Başka bir hastaya ait örnek plan",
+   "Tarihi geçmiş veya sonlandırılmış plan",
+   "Emin değilim"
+  ],
+  "correct": 1,
+  "explanation": "Yalnız güncel aktif sürüm esas alınır.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB03",
+  "module": 3,
+  "text": "Plan kartınızda gösterilen başlangıç işeme aralığı ne anlama gelir?",
+  "options": [
+   "Ulaşmam gereken nihai ve değişmez hedeftir.",
+   "Doktorumun belirlediği kişisel başlangıç parametresidir.",
+   "Kendimi iyi hissedersem bugün artırabilirim.",
+   "OAB olan herkes aynı değeri kullanmalıdır.",
+   "Emin değilim."
+  ],
+  "correct": 1,
+  "explanation": "Başlangıç parametresidir; nihai/evrensel hedef değildir ve hasta tarafından değiştirilemez.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB04",
+  "module": 3,
+  "text": "Planınızdaki aralığı değiştirmek istediğinizde ne yapmalısınız?",
+  "options": [
+   "Uygulama ayarından kendim değiştiririm.",
+   "Eski planımı yeniden başlatırım.",
+   "Planla ilgili klinik soru gönderirim.",
+   "Teknik destekten klinik öneri isterim.",
+   "Emin değilim."
+  ],
+  "correct": 2,
+  "explanation": "Klinik plan değişikliği doktor sorumluluğundadır.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB05",
+  "module": 3,
+  "text": "Planınızın gözden geçirme tarihi neyi gösterir?",
+  "options": [
+   "Planın o tarihte otomatik artırılacağını",
+   "Doktorun planı ve deneyiminizi yeniden değerlendireceği zamanı",
+   "Tedavinin kesin tamamlanacağını",
+   "O tarihten sonra planı kendiniz değiştirebileceğinizi",
+   "Emin değilim"
+  ],
+  "correct": 1,
+  "explanation": "Review tarihi otomatik progresyon değildir.",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB06A",
+  "module": 3,
+  "text": "Plan ekranınız açılmıyor. Hangi yardım yolunu kullanmalısınız?",
+  "options": [
+   "Teknik destek",
+   "Planı kendiniz değiştirmek",
+   "Acil sağlık hizmeti",
+   "Yeni tedavi başlatmak",
+   "Emin değilim"
+  ],
+  "correct": 0,
+  "explanation": "Teknik destek",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB06B",
+  "module": 3,
+  "text": "Planınızın çalışma saatlerinize nasıl uygulanacağını anlamadınız. Hangi yol uygundur?",
+  "options": [
+   "Teknik destekten klinik yorum istemek",
+   "Planla ilgili klinik soru göndermek",
+   "Planı kendiniz değiştirmek",
+   "Eski planınıza dönmek",
+   "Emin değilim"
+  ],
+  "correct": 1,
+  "explanation": "Planla ilgili klinik soru göndermek",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB06C",
+  "module": 3,
+  "text": "İdrarınızda görünür kan fark ettiniz. Ne yapmalısınız?",
+  "options": [
+   "Bir sonraki modülü beklemek",
+   "Uygulamanın yorumunu beklemek",
+   "Tanımlanmış klinik veya ivedi yardım yolunu kullanmak",
+   "Başlangıç intervalini azaltmak",
+   "Emin değilim"
+  ],
+  "correct": 2,
+  "explanation": "Tanımlanmış klinik veya ivedi yardım yolunu kullanmak",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB07",
+  "module": 3,
+  "text": "Modül 3’ü tamamlamak ne anlama gelir?",
+  "options": [
+   "Belirtilerim düzeldi.",
+   "Tedavinin kesin başarılı olacağı gösterildi.",
+   "Kişisel planımı ve yardım yollarını öğrendim; sonraki beceri eğitimine hazırlanıyorum.",
+   "Artık klinik değerlendirme gerekmez.",
+   "Emin değilim."
+  ],
+  "correct": 2,
+  "explanation": "Kişisel planımı ve yardım yollarını öğrendim; sonraki beceri eğitimine hazırlanıyorum.",
+  "critical": false,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ },
+ {
+  "id": "M3-TB08",
+  "module": 3,
+  "text": "Planınız ‘geçici olarak askıya alındı’ olarak gösterildiğinde ne yapmalısınız?",
+  "options": [
+   "Önceki parametrelerle devam etmek",
+   "Eski planı yeniden etkinleştirmek",
+   "Gösterilen doktor talimatını izlemek ve plan yeniden etkinleştirilene kadar beklemek",
+   "Intervali kendi başınıza azaltmak",
+   "Emin değilim"
+  ],
+  "correct": 2,
+  "explanation": "Gösterilen doktor talimatını izlemek ve plan yeniden etkinleştirilene kadar beklemek",
+  "critical": true,
+  "answerKeyStatus": "SOURCE",
+  "source": "NAVIKONT_Modul_3_FINAL_LOCKED_v1.0.docx Ek B"
+ }
+]
