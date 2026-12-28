@@ -71,6 +71,35 @@ Sentetik hesaplar: `dr.sentetik`, `yonetici`, `hasta.a`, `hasta.b`. Giriş kodu 
 
 Kodlar Cerilas ile gider. Ayarlar `.env.local` dosyasındadır (`.env.example`); depoya girmez. Verisi korunan yerel ortam: `npm run demo` (API 3000, veri `.pgdata/demo`). **Bu ortam gerçek mesaj gönderir.** Testler göndermez.
 
+## Yayımlanan podcastler (iOS ve Android)
+
+Normal uygulama sürümünde sunum bayrağı veya gömülü WAV gerekmez. Hasta ders sayfasında **Podcast** seçeneğini görür. Oynatırken API erişimi yeniden denetler, 120 saniyelik HTTPS bağlantısı verir. Mobil uygulama kayıt boyutunu ve SHA-256 değerini denetler, ses dosyasını oynatıcı kapanınca siler. Özel depoya hasta oturumu gönderilmez.
+
+1. İlgili ortamda `0004_podcasts` şema geçişi ile API'yi, yönetim panelini ve yeni mobil sürümü dağıtın. Onaylı özel S3 uyumlu depoyu `.env.example` içindeki `MEDIA_*` değişkenleri ile tanımlayın. API hesabına yalnız kendi ortamının podcastleri için okuma yetkisi verin. Depo herkese kapalı olmalı. Yapılandırma yoksa metin çalışır, kayıt bağlantısı verilmez.
+2. Özel çalışma alanında `NAVIKONT_RECORDINGS` değişkenini WAV ve `timings.json` klasörüne ayarlayın. `npm run podcasts:prepare` dört kaydı doğrular ve bu klasörde `podcasts.json` oluşturur. `npm run podcasts:attach -- M1-D1` yalnız doğrulama yapar.
+3. Ses, altyazı, kullanım hakkı ve klinik eşdeğerlik incelendikten sonra yetkili operatör aynı ortama ait `APP_ENV`, `EXPECTED_DATASET_ID`, sınırlı `DATABASE_URL` ve ayrı yazma/okuma yetkili `MEDIA_*` değerleriyle `npm run podcasts:attach -- M1-D1 <kurum-uuid> <taslak-uuid> <mevcut-taslak-sha256>` çalıştırır. `M1-D2`, `M1-D3`, `M4-CORE` için kendi taslaklarıyla tekrarlanır. Bu işlem yalnız belirtilen, kayıtsız taslağı günceller; yayın engellerini kaldırmaz. Kayıt değişikliği yeni taslak gerektirir.
+4. Yönetim → İçerik → Önizle bölümünde kayıt özeti ve metnini kontrol edin. Yetkili onayı ve ayrıca **Yayımla** işlemi gerekir. Uygulama yalnız yayımlanmış ve engeli olmayan sürümün kaydını gösterir. Kayıt ve metin aynı eğitimin alternatifleridir.
+
+## Sunum modu (toplantı ve ekran kaydı)
+
+macOS'ta bağımlılıklar kurulduktan sonra Finder'dan `Navikont Sunum.command` dosyasına çift tıklamak aşağıdaki ilk iki adımı çalıştırır. Açık bir sunum varsa onu kullanır.
+
+1. Proje kökünde `npm run sunum` çalıştır. [Sunum kumandasını](http://127.0.0.1:4100/) aç. Sunucu çalışırken terminali açık tut.
+2. iPhone 17 Pro simülatörü açıkken ayrı bir terminalde `npm run sunum:ios` çalıştır. Bu derleme `127.0.0.1:4100` kullanır; oturum ve taslaklar yalnız bellektedir.
+3. Kumandadaki bağlantılarla yönetimi (`yonetici`) ve doktoru (`dr.sentetik`) aç. İki bağlantının adresleri farklıdır; aynı tarayıcıda iki oturum açık kalır. Yerel prova giriş kodu `test-code`.
+4. Yönetimden yeni bir **sentetik** hasta ekle. Simülatörde kart kodunu elle gir; telefon kodu kumandada belirir. Hızlı başlangıç için `hasta.b` ve aynı prova giriş kodu kullanılabilir. Doktor panelinde ilgili hasta için Nokta 0’ı başlat.
+5. Kumanda son başlatılan dosyayı izler. Tek hasta ile ilerle. Tarihleri İstanbul saatine göre seç. Örnek takvim yalnız ileri gider. Saat atlayınca açık web panelini yenile; mobilde ana sayfaya dön. Açık formlar kendiliğinden yenilenmez.
+6. Örnek eğitim ve özet düğmeleri yalnız ilgili görev açıksa görünür. Açık günlüğü doldurmak süreyi en az 72 saate getirir ve 21 örnek olay ekler. Gönderimi, katılımı, M4 provasını, doktor kararlarını ve kapanışı kullanıcı yapar. Gerçek bir katılımcının yanıtlarını veya onaylanmış bir tedaviyi temsil etmez.
+7. **Baştan başla → Provayı sıfırla** yeni bir geçici veritabanı açar. Sekmeleri yenileyip tekrar giriş yap. Sunucuyu durdurunca prova silinir. Tarayıcıyı kapatmak tek başına sunucuyu durdurmaz.
+
+Bu komut Railway, `.pgdata/demo`, SMS veya WhatsApp kullanmaz. Herkese açık bir adresle paylaşma. Yalnız yerel portlar 4100 ve 55464 gerekir. `npm run demo` ve `npm run sunum` farklı ortamlardır.
+
+**Eğitim önizlemesi:** `npm run sunum:ios`, Python 3 ile medya paketini hazırlayıp uygulamayı açar. Özel kaynaklar mevcutsa M1'de podcast ve animasyon, M2 hazırlığında iki animasyon ve M4 ortak bölümünde podcast açılır. Medya oynatmak bölümü tamamlamaz. Kaynaklar yoksa metinle devam edilir.
+
+**Ses kayıtları:** `../Navikont-Seslendirme/Kayitlar/` içinde `M1-D1.wav`, `M1-D2.wav`, `M1-D3.wav`, `M4-CORE.wav` ve `timings.json` birlikte saklanır. Farklı bir klasör için `NAVIKONT_RECORDINGS` ayarlanabilir. `npm run sunum:medya` kayıtların ve altyazıların eşleşmesini kontrol eder; ses veya metin değiştiğinde zamanlar yenilenmelidir. WAV dosyaları yalnız yerel sunum derlemesi sırasında geçici olarak eklenir. Derlemeyi başka bir mobil derlemeyle aynı anda çalıştırmayın. Animasyonlarda ve kayıt paketi yoksa podcastlerde cihazın Türkçe sesi kullanılır. Ses motoruna hasta bilgileri verilmez. Kayıtlar, `.dart_tool/lessons.json` ve sunum derlemesi paylaşılmamalıdır.
+
+Tarayıcı provası (sunum sunucusu kapalıyken, Playwright Chromium kurulu olmalı): `npm run test:sunum`. Test kendi geçici sunucusunu açar, hasta komutlarını mobil API üzerinden gönderir.
+
 ## Testler
 
 ```sh

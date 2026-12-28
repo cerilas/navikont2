@@ -1,6 +1,7 @@
 import { insert, many, one, schemaVersion, type Tx } from '@navikont/db'
 import { createHash } from 'node:crypto'
 import { ApiError, conflict, forbidden, type Handler } from './engine.ts'
+import { validPodcast } from './podcasts.ts'
 
 const notFound = () => new ApiError(404, 'NOT_FOUND')
 
@@ -33,11 +34,13 @@ export const setCredential: Handler<'setCredential'> = async (c, b) => {
   const { n } = await one(c.tx, 'SELECT coalesce(max(version),0)::int AS n FROM clinician_credentials WHERE user_id=$1', [b.userId])
   return { id: (await insert(c.tx, 'clinician_credentials', { tenant_id: c.actor.tenantId, user_id: b.userId, version: n + 1, status: b.status, valid_until: b.validUntil, recorded_by: c.actor.userId, recorded_at: c.now })).id }
 }
-export const approveContent: Handler<'approveContent'> = async (c) => {
+export const approveContent: Handler<'approveContent'> = async (c, b) => {
   const v = await one(c.tx, 'SELECT * FROM content_versions WHERE id=$1 FOR UPDATE', [c.params.contentId])
   if (!v) throw notFound()
   if (v.status !== 'DRAFT') throw conflict('CONTENT_NOT_DRAFT')
   if (v.blockers.length) throw conflict('CONTENT_BLOCKED', v.blockers)
+  if (v.podcast && !validPodcast(v.podcast)) throw conflict('CONTENT_BLOCKED')
+  if ((v.podcast || b.expectedSha256) && b.expectedSha256 !== v.sha256) throw conflict('CONTENT_VERSION_CHANGED')
   await c.tx.query(`UPDATE content_versions SET status='APPROVED', approved_by=$2, approved_at=$3 WHERE id=$1`, [v.id, c.actor.userId, c.now])
   return { id: v.id, status: 'APPROVED' }
 }

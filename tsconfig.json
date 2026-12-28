@@ -23,6 +23,7 @@
   },
   "include": [
     "apps/*/src",
+    "apps/api/scripts",
     "apps/*/test",
     "packages/*/src",
     "packages/*/test",

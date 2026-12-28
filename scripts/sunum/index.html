@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navikont · Sunum modu</title>
+  <link rel="icon" href="/navikont.svg">
+  <link rel="stylesheet" href="/sunum.css">
+  <script defer src="/sunum.js"></script>
+</head>
+<body>
+  <header><div class="wrap row">
+    <div class="brand row">
+      <svg viewBox="0 0 100 100" width="35" height="35" aria-hidden="true">
+        <rect width="100" height="100" rx="24" fill="#087a78"/>
+        <path d="M26 75V35C26 24 37 22 42.5 32L58 65C63 76 74 76 74 65V50" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/>
+        <path fill="#a1ffdf" d="M74 11Q77 22 88 25Q77 28 74 39Q71 28 60 25Q71 22 74 11"/>
+      </svg>
+      Navikont
+    </div>
+    <span class="live" id="connection">Bağlanıyor…</span>
+    <button id="reset" disabled>Baştan başla</button>
+  </div></header>
+  <main class="wrap">
+    <h1>Sunum modu</h1>
+    <p class="intro">Yalnızca örnek veriler kullan. Bu prova kapatıldığında kayıtlar silinir.</p>
+    <div class="workspace">
+      <section class="clock">
+        <div class="row"><h2>Program saati</h2><span id="time"></span></div>
+        <div id="day">Gün —</div>
+        <div id="date">İstanbul</div>
+        <div class="increments">
+          <button data-action="day" disabled>+24 saat</button>
+          <button data-action="three" disabled>+72 saat</button>
+          <button data-action="week" disabled>+7 gün</button>
+        </div>
+        <button class="primary" data-action="next" id="next" disabled>Sonraki kontrole git</button>
+        <small id="due">Henüz tarihli bir kontrol yok.</small>
+      </section>
+      <section class="guide">
+        <div class="row"><h2>Sıradaki adım</h2><span id="role"></span></div>
+        <h3 id="task">Senaryo hazırlanıyor…</h3>
+        <p id="help"></p>
+        <div id="context"></div>
+        <div id="examples">
+          <button hidden data-action="lesson" id="lesson"></button>
+          <button hidden data-action="diary" id="diary">72 saate tamamla ve 21 örnek ekle</button>
+          <button hidden data-action="summary" id="summary">Örnek özet kaydet</button>
+        </div>
+        <div id="codeBox" hidden>Simüle edilen telefon kodu <strong id="code"></strong></div>
+        <div class="patient" id="patient">Henüz açık dosya yok</div>
+      </section>
+    </div>
+    <div id="message" role="status"></div>
+    <section class="timeline">
+      <div class="row"><h2>Örnek takvim</h2><span>Yalnızca saat ilerler, görevler tamamlanmaz.</span></div>
+      <div id="days"></div>
+    </section>
+    <div class="panels">
+      <a href="http://localhost:4100/panel" target="navikont-admin">
+        <img src="http://localhost:4100/navikont.svg" alt="" width="36" height="36">
+        <div>Yönetim paneli<small>yonetici</small></div><span aria-hidden="true">↗</span>
+      </a>
+      <a href="/panel" target="navikont-doctor">
+        <img src="/navikont.svg" alt="" width="36" height="36">
+        <div>Doktor paneli<small>dr.sentetik</small></div><span aria-hidden="true">↗</span>
+      </a>
+      <div class="mobile">
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#e0f4f0"/><g stroke="#087a78" stroke-width="1.8" fill="none"><rect x="11" y="6" width="14" height="24" rx="3"/><path d="M16 26h4"/></g></svg>
+        <div>Hasta uygulaması<small>iPhone simülatörü</small></div>
+      </div>
+    </div>
+    <details>
+      <summary>Giriş bilgileri ve prova notları</summary>
+      <p>Yukarıdaki bağlantıları kullan; iki panel aynı tarayıcıda ayrı oturumlar açar. Yerel giriş kodu <b>test-code</b>. Hızlı başlangıç için hasta uygulamasında <b>hasta.b</b> ve aynı kodla giriş yapıp doktorda Sentetik Hasta B’yi seç.</p>
+      <p>Kartla başlamak için yönetimde Hasta ekle: Deniz Test · deniz.test01 · NK-TEST-001 · 0510 000 00 02. Mobilde kart kodunu yaz. Telefon doğrulaması bu ekrana gelir; gerçek mesaj gönderilmez. Kendi deneme şifreni belirle.</p>
+      <p>Tek dosyayla ilerle. Kumanda en son başlatılan dosyayı izler. İşlemler arasında paneli yenile; mobilde ana sayfaya dön. Saat değişimleri 12 saatlik gerçek oturum süresini etkilemez.</p>
+      <p>Örnek akış: 6. gün günlüğü başlat, 72 saati örneklerle tamamla ve mobilden gönder. İlk planda geçerlilik için bugünü, orta kontrol için 64. günü seç. M4 provasını uygulamada tamamla. 22. gün uygulamaya başla, 36. gün haftalık özeti göster. 64. gün doktor değerlendirmesinden sonra ek destek ata. 76. gün son kontrolü planla, 82. gün son günlüğü başlat. 87. gün kararı yayımla, 90. gün doktor panelinden programı kapat.</p>
+    </details>
+  </main>
+  <dialog id="confirm" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Yeni prova başlatılsın mı?</h2>
+    <p>Bu sunumdaki tüm örnek kayıtlar ve oturumlar sıfırlanacak. Diğer ortamlar etkilenmez. İşlem geri alınamaz.</p>
+    <form method="dialog" class="row"><button value="cancel" autofocus>Vazgeç</button><button value="reset" class="danger">Provayı sıfırla</button></form>
+  </dialog>
+</body>
+</html>

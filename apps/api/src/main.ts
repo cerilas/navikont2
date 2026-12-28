@@ -1,6 +1,7 @@
 import { createPool } from '@navikont/db'
 import { createApp, type AppConfig } from './app.ts'
 import { otpFromEnv } from './otp.ts'
+import { podcastStore } from './podcasts.ts'
 
 const need = (k: string) => { const v = process.env[k]; if (!v) { console.error(`Missing environment variable: ${k}`); process.exit(1) } return v }
 const appEnv = need('APP_ENV') as AppConfig['appEnv']
@@ -20,7 +21,9 @@ if (m?.app_env !== config.appEnv || m?.dataset_id !== config.datasetId) { consol
 const who = (await pool.query(`SELECT rolsuper OR rolbypassrls OR EXISTS (SELECT 1 FROM pg_tables WHERE schemaname='public' AND tableowner=current_user) AS privileged FROM pg_roles WHERE rolname=current_user`)).rows[0]
 if (who?.privileged && ['staging', 'production'].includes(appEnv)) { console.error('DATABASE_URL must use the restricted runtime login'); process.exit(1) }
 
-const app = await createApp({ pool, clock: { now: () => new Date() }, probe: { beforePublish: async () => {} }, config, otp: otpFromEnv(process.env) })
+const media = podcastStore(process.env)
+if (!media && appEnv === 'production') console.warn('Private media not configured. Podcast delivery is disabled.')
+const app = await createApp({ pool, clock: { now: () => new Date() }, probe: { beforePublish: async () => {} }, config, otp: otpFromEnv(process.env), signPodcast: media?.sign })
 app.enableShutdownHooks()
 const port = Number(process.env.PORT ?? 3000)
 await app.listen(port)

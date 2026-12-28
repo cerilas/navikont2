@@ -95,6 +95,9 @@ final class SystemBar: NSObject, FlutterPlatformView, UITabBarDelegate {
       bar.selectedItem = bar.items?[a["selected"] as? Int ?? 0]
     }
     if let item = navigationBar?.topItem {
+      let actions = (a["actions"] as? [[String: Any]] ?? []).enumerated().map { i, x in button(x, i) }
+      item.rightBarButtonItems = actions.reversed()
+      item.leftBarButtonItem = (a["back"] as? String).map { button(["label": $0, "symbol": "chevron.backward"], -1) }
       let title = UILabel()
       title.text = a["title"] as? String
       title.font = .systemFont(ofSize: 17, weight: .semibold)
@@ -111,13 +114,21 @@ final class SystemBar: NSObject, FlutterPlatformView, UITabBarDelegate {
         let heading = UIStackView(arrangedSubviews: [logo, title])
         heading.alignment = .center
         heading.spacing = 8
-        item.titleView = heading
+        if !actions.isEmpty && item.leftBarButtonItem == nil {
+          // The centered title slot reserves the action width on both sides.
+          title.numberOfLines = 1
+          title.textAlignment = .natural
+          heading.isUserInteractionEnabled = false
+          let brand = UIBarButtonItem(customView: heading)
+          if #available(iOS 26.0, *) { brand.hidesSharedBackground = true }
+          item.titleView = nil
+          item.leftBarButtonItem = brand
+        } else {
+          item.titleView = heading
+        }
       } else {
         item.titleView = title
       }
-      let actions = (a["actions"] as? [[String: Any]] ?? []).enumerated().map { i, x in button(x, i) }
-      item.rightBarButtonItems = actions.reversed()
-      item.leftBarButtonItem = (a["back"] as? String).map { button(["label": $0, "symbol": "chevron.backward"], -1) }
     }
   }
 

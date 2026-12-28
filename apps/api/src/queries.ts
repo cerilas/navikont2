@@ -3,6 +3,7 @@ import { applicationDay, comparability, diaryProgress, dueBucket, moduleCompleti
 import { ApiError, PLAN_TEACHBACK, activateDuePlan, applicationPeriods, audit, bump, loadState, requireEpisode, requireGate, type Actor, type PlanRow, type State } from './engine.ts'
 import { currentStep, requireContent, sessionEvents, toView } from './patient.ts'
 import { releaseBlockers } from './admin.ts'
+import { validPodcast, type PodcastSigner } from './podcasts.ts'
 
 /** Exact patient copy of the seven plan-status branches, "Kaynak Ekran Metinleri" row 1989. */
 const PLAN_STATUS = {
@@ -125,15 +126,25 @@ export async function simulationContext(tx: Tx, actor: Actor, episodeId: string)
   return { pfmTeachingEnabled: s.input.pfmTeachingEnabled, adjunctsTaught: s.permissions.filter((p) => p.level === 'TEACH' && p.skill.startsWith('ADJ_')).map((p) => p.skill) }
 }
 
-export async function patientContent(tx: Tx, actor: Actor, episodeId: string, key: string) {
+export async function patientContent(tx: Tx, actor: Actor, episodeId: string, key: string, mediaEnabled = false) {
   await requireEpisode(tx, actor, episodeId)
   const s = await loadState(tx, episodeId)
   requireContent(s, key)
-  const v = await one(tx, `SELECT content_key, version, title, blocks, blockers, environment FROM content_versions WHERE content_key=$1 AND status='PUBLISHED'`, [key])
+  const v = await one(tx, `SELECT content_key, version, title, blocks, blockers, approved_by, approved_at, podcast
+    FROM content_versions WHERE content_key=$1 AND status='PUBLISHED' AND environment=(SELECT app_env FROM deployment_marker)`, [key])
   if (!v) throw new ApiError(409, 'CONTENT_NOT_PUBLISHED')
   // unresolved template tokens must never reach a patient
   if (/\{\{.*?\}\}/.test(JSON.stringify(v.blocks))) throw new ApiError(409, 'CONTENT_HAS_UNRESOLVED_TOKEN')
-  return { key: v.content_key, version: v.version, title: v.title, blocks: v.blocks, syntheticPreview: v.blockers.length > 0 }
+  const podcast = mediaEnabled && !v.blockers.length && v.approved_by && v.approved_at && validPodcast(v.podcast) ? v.podcast : null
+  return { key: v.content_key, version: v.version, title: v.title, blocks: v.blocks, syntheticPreview: v.blockers.length > 0,
+    ...(podcast ? { podcast } : {}) }
+}
+
+export async function podcastLink(tx: Tx, actor: Actor, episodeId: string, key: string, sign?: PodcastSigner) {
+  const lesson = await patientContent(tx, actor, episodeId, key, !!sign)
+  if (!sign || !lesson.podcast) throw new ApiError(404, 'PODCAST_UNAVAILABLE')
+  const { sha256 } = lesson.podcast
+  return { version: lesson.version, sha256, url: await sign(actor.tenantId, sha256) }
 }
 
 export async function clinicianQueue(tx: Tx, actor: Actor, now: Date) {
@@ -200,5 +211,5 @@ export async function adminOverview(tx: Tx, actor: Actor, now: Date) {
     features: await many(tx, 'SELECT code, scope_class, enabled, note FROM feature_configs ORDER BY scope_class, code'), releases: await many(tx, 'SELECT * FROM release_manifests ORDER BY created_at DESC LIMIT 20'), releaseBlockers: await releaseBlockers(tx),
   }
 }
-export const adminContent = (tx: Tx) => many(tx, 'SELECT id, content_key, version, module, title, status, environment, blockers, sha256, blocks, source_refs, published_at FROM content_versions ORDER BY module, content_key, version DESC')
+export const adminContent = (tx: Tx) => many(tx, 'SELECT id, content_key, version, module, title, status, environment, blockers, sha256, blocks, podcast, source_refs, published_at FROM content_versions ORDER BY module, content_key, version DESC')
 export const adminAudit = (tx: Tx) => many(tx, 'SELECT a.at, a.role, u.display_name AS actor, a.action, a.result, a.reason FROM audit_events a LEFT JOIN users u ON u.id=a.actor_id AND a.role <> \'PATIENT\' ORDER BY a.seq DESC LIMIT 200')

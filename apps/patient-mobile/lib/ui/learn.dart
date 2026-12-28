@@ -3,6 +3,7 @@ import '../copy.dart';
 import '../data/commands.g.dart';
 import 'common.dart';
 import 'help.dart';
+import 'lesson_reader.dart';
 
 const moduleTitles = {1: 'Aşırı aktif mesaneyi anlamak', 2: 'Mesane günlüğüne hazırlık', 3: 'Planınızı anlamak', 4: 'Ani sıkışma becerisi'};
 List<String> contentKeys(int module, List<dynamic> permitted) => switch (module) {
@@ -25,6 +26,7 @@ class ModulePage extends StatelessWidget {
     final next = keys.where((k) => !seen.contains(k)).firstOrNull;
     return AppScaffold(title: moduleTitles[module]!,
       body: PageBody(children: [
+        ModuleOverview(module: module, keys: keys, seen: seen),
         if (c['ok'] == true) const Notice('Bu bölüm tamamlandı. İçeriği istediğiniz zaman yeniden inceleyebilirsiniz.'),
         Panel(title: 'İçerik', children: [
           for (final (i, k) in keys.indexed)
@@ -33,8 +35,8 @@ class ModulePage extends StatelessWidget {
               leading: k == next
                 ? const Pictogram((icon: Icons.bookmark_rounded, foreground: accent, background: Color(0xffdef3ef)))
                 : Icon(seen.contains(k) ? Icons.menu_book_rounded : Icons.book_outlined, color: muted),
-              title: Text('Bölüm ${i + 1}'),
-              subtitle: Text(seen.contains(k) ? 'İncelendi' : 'Henüz incelenmedi'),
+              title: Text(lessonTitles[k] ?? 'Bölüm ${i + 1}'),
+              subtitle: Text('Bölüm ${i + 1}  ·  ${seen.contains(k) ? 'İncelendi' : 'Henüz incelenmedi'}'),
               trailing: Icon(chevron),
               onTap: () => push(context, ContentPage(k)),
             ),
@@ -67,26 +69,31 @@ class ContentPage extends StatefulWidget {
 class _ContentPageState extends State<ContentPage> {
   late Future<Map<String, dynamic>> _load = Model.read(context).content(widget.contentKey);
   final Set<int> _checked = {};
+  String _modality = 'TEXT';
   @override
   Widget build(BuildContext context) => FutureBuilder(
         future: _load,
         builder: (context, s) {
           final blocks = (s.data?['blocks'] as List?) ?? const [];
           final checks = [for (final (i, b) in blocks.indexed) if (b['type'] == 'check') i];
-          return AppScaffold(title: '${s.data?['title'] ?? ''}',
+          return AppScaffold(title: 'Eğitim',
             body: PageBody(children: [
               if (s.connectionState != ConnectionState.done) const Loader(),
               if (s.hasError) ...[Notice(errorText(s.error!), color: stop), OutlinedButton(onPressed: () => setState(() => _load = Model.read(context).content(widget.contentKey)), child: const Text('Yeniden dene'))],
-              if (s.hasData && s.data!['syntheticPreview'] == true) const Notice('Test önizlemesi: bu içerik klinik onay almamıştır.', color: warn),
-              for (final (i, b) in blocks.indexed)
-                switch (b['type']) {
-                  'heading' => Semantics(header: true, child: Text('${b['text']}', style: Theme.of(context).textTheme.titleMedium)),
-                  'check' => CheckTile(label: '${b['text']}', value: _checked.contains(i), onChanged: (on) => setState(() => on ? _checked.add(i) : _checked.remove(i))),
-                  _ => Text('${b['text']}', style: const TextStyle(height: 1.5)),
-                },
-              if (s.hasData)
+              if (s.hasData) LessonReader(
+                data: s.data!,
+                contentKey: widget.contentKey,
+                onPlayed: (type) => _modality = type,
+              ),
+              if (checks.isNotEmpty)
+                Panel(children: [
+                  for (final i in checks)
+                    CheckTile(label: '${blocks[i]['text']}', value: _checked.contains(i), onChanged: (on) => setState(() => on ? _checked.add(i) : _checked.remove(i))),
+                ]),
+              if (s.hasData && blocks.isNotEmpty)
                 ActionButton(widget.contentKey == 'M1-D3-S08' ? 'Onayla ve bilgi kontrolüne geç' : 'Devam et', enabled: _checked.length == checks.length, () async {
-                  await Model.read(context).run(Cmd.recordExposure(contentKey: widget.contentKey));
+                  await Model.read(context).run(Cmd.recordExposure(contentKey: widget.contentKey, modality: _modality,
+                    contentVersion: s.data?['podcast'] == null ? null : s.data?['version']));
                   if (context.mounted) Navigator.pop(context);
                 }),
             ]),

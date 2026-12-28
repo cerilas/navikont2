@@ -7,6 +7,7 @@ const states = { DRAFT: 'Taslak', APPROVED: 'Onaylandı', PUBLISHED: 'Yayında',
 type Version = {
   id: string; content_key: string; title: string; module: number; version: number
   status: keyof typeof states; sha256: string; blockers: string[]
+  podcast?: { title: string; captions: string[]; sha256: string; duration: number } | null
   blocks: { type: string; text: string; source: string }[]
 }
 type Labels = { blocker: (code: string) => string }
@@ -18,7 +19,7 @@ function Status({ item }: { item: Version }) {
 }
 
 function Metadata({ item }: { item: Version }) {
-  return <small className="block tabular-nums">{item.content_key} · Sürüm {item.version} · {item.blocks.length} bölüm</small>
+  return <small className="block tabular-nums">{item.content_key} · Sürüm {item.version} · {item.blocks.length} bölüm{item.podcast && ' · Podcast'}</small>
 }
 
 function Preview({ item, blocker, dismiss }: Labels & { item: Version; dismiss: () => void }) {
@@ -45,6 +46,11 @@ function Preview({ item, blocker, dismiss }: Labels & { item: Version; dismiss: 
             <h3 className="text-warn">Yayın engelleri ({item.blockers.length})</h3>
             <ul>{item.blockers.map((code) => <li key={code}>{blocker(code)}</li>)}</ul>
           </div>}
+          {item.podcast && <details className="mb-5 rounded-lg border p-4">
+            <summary className="cursor-pointer font-medium">Podcast · {item.podcast.title} ({Math.round(item.podcast.duration / 1000)} sn)</summary>
+            {item.podcast.captions.map((caption, i) => <p key={i} className="my-2 leading-6">{caption}</p>)}
+            <small>Kayıt SHA-256 · <code className="break-all">{item.podcast.sha256}</code></small>
+          </details>}
           <h3>Önizleme</h3>
           {item.blocks.map((block, i) => (
             <div key={i} className="border-b py-3">
@@ -115,7 +121,7 @@ export function Content({ blocker }: Labels) {
               </button> : <small>Yok</small>,
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button variant="outline" size="sm" aria-haspopup="dialog" aria-label={`${v.title}, sürüm ${v.version} önizle`} onClick={() => select(v)}><Eye />Önizle</Button>
-                {v.status === 'DRAFT' && <Button variant="outline" size="sm" disabled={v.blockers.length > 0 || action.busy} onClick={() => action.run(`/admin/content-versions/${v.id}/approve`, { note: 'Panel onayı' })}>Onayla</Button>}
+                {v.status === 'DRAFT' && <Button variant="outline" size="sm" disabled={v.blockers.length > 0 || action.busy} onClick={() => action.run(`/admin/content-versions/${v.id}/approve`, { note: 'Panel onayı', ...(v.podcast && { expectedSha256: v.sha256 }) })}>Onayla</Button>}
                 {v.status === 'APPROVED' && <Button size="sm" disabled={v.blockers.length > 0 || action.busy || !me.environment} onClick={() => action.run(`/admin/content-versions/${v.id}/publish`, { environment: me.environment })}>Yayımla</Button>}
               </div>,
             ])} />

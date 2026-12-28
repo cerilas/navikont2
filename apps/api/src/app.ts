@@ -14,9 +14,10 @@ import * as admin from './admin.ts'
 import * as q from './queries.ts'
 import { completeInvite, issueInvite, passwordMatches, sendChallenge } from './access.ts'
 import type { OtpSender } from './otp.ts'
+import type { PodcastSigner } from './podcasts.ts'
 
 export interface AppConfig { appEnv: 'local' | 'test' | 'staging' | 'production'; datasetId: string; buildId: string; syntheticLoginCode: string | null; allowedOrigins: string[] }
-export interface Deps { pool: Pool; clock: Clock; probe: PublicationProbe; config: AppConfig; otp: OtpSender | null }
+export interface Deps { pool: Pool; clock: Clock; probe: PublicationProbe; config: AppConfig; otp: OtpSender | null; testSessionClock?: Clock; signPodcast?: PodcastSigner }
 const DEPS = 'NAVIKONT_DEPS'
 
 const { setPreference, declareSafety, createRequest, recordExposure, answerUnderstanding, submitSimulation, startDiary, addDiaryEvent, reviseDiaryEvent, submitDiary, setReminder, startApplication, recordSummary, recordSelectedEvent, checkStep, activateStep, pauseSupport, recordOrderEntry, answerMeasurement, setContinuationPreference } = patient
@@ -34,17 +35,20 @@ const csrfOf = (token: string) => sha(`csrf:${token}`)
 const same = (a: string, b: string) => { const x = Buffer.from(sha(a)), y = Buffer.from(sha(b)); return timingSafeEqual(x, y) }
 const COOKIE = 'navikont_session'
 const SESSION_MS = 12 * 3_600_000
-const cookieToken = (req: Request) => /(?:^|;\s*)navikont_session=([\w-]+)/.exec(req.headers.cookie ?? '')?.[1] ?? null
+// Only an isolated test harness may move the program clock independently of the 12-hour login lifetime.
+const sessionClock = (d: Deps) => d.config.appEnv === 'test' && d.testSessionClock ? d.testSessionClock : d.clock
+const cookieName = (d: Deps) => d.config.appEnv === 'test' && d.testSessionClock ? 'navikont_demo_session' : COOKIE
+const cookieToken = (d: Deps, req: Request) => new RegExp(`(?:^|;\\s*)${cookieName(d)}=([\\w-]+)`).exec(req.headers.cookie ?? '')?.[1] ?? null
 
 export async function authenticate(d: Deps, req: Request): Promise<Actor & { csrf: string | null }> {
   const bearer = /^Bearer ([\w-]+)$/.exec(req.headers.authorization ?? '')?.[1] ?? null
-  const cookie = bearer ? null : cookieToken(req)
+  const cookie = bearer ? null : cookieToken(d, req)
   const token = bearer ?? cookie
   if (!token) throw new ApiError(401, 'NOT_AUTHENTICATED')
   // role is re-checked against live assignments on every request, not trusted from the session row
   const { rows } = await d.pool.query(`SELECT s.id, s.user_id, s.tenant_id, s.role, u.display_name FROM sessions s JOIN users u ON u.id=s.user_id JOIN organizations o ON o.id=s.tenant_id
     JOIN role_assignments r ON r.user_id=s.user_id AND r.tenant_id=s.tenant_id AND r.role=s.role AND r.revoked_at IS NULL AND r.effective_at <= $2
-    WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at > $2 AND u.status='ACTIVE' AND o.status='ACTIVE'`, [sha(token), d.clock.now()])
+    WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at > $3 AND u.status='ACTIVE' AND o.status='ACTIVE'`, [sha(token), d.clock.now(), sessionClock(d).now()])
   if (!rows[0]) throw new ApiError(401, 'NOT_AUTHENTICATED')
   if (cookie && req.method !== 'GET') {
     const origin = req.headers.origin
@@ -120,7 +124,8 @@ class QueryController {
     return this.as(req, 'PATIENT', async (tx, a) => ({ episodeId: (await one(tx, `SELECT e.id FROM program_episodes e JOIN patient_profiles p ON p.id=e.patient_id WHERE p.user_id=$1 ORDER BY (e.state<>'CLOSED') DESC, e.created_at DESC LIMIT 1`, [a.userId]))?.id ?? null }))
   }
   @Get(`${API_PREFIX}/episodes/:episodeId/patient-view`) view(@Req() req: Request, @Param('episodeId') id: string) { return this.as(req, 'PATIENT', (tx, a, now) => q.patientView(tx, a, id, now)) }
-  @Get(`${API_PREFIX}/episodes/:episodeId/content/:contentKey`) content(@Req() req: Request, @Param('episodeId') id: string, @Param('contentKey') key: string) { return this.as(req, 'PATIENT', (tx, a) => q.patientContent(tx, a, id, key)) }
+  @Get(`${API_PREFIX}/episodes/:episodeId/content/:contentKey`) content(@Req() req: Request, @Param('episodeId') id: string, @Param('contentKey') key: string) { return this.as(req, 'PATIENT', (tx, a) => q.patientContent(tx, a, id, key, !!this.d.signPodcast)) }
+  @Get(`${API_PREFIX}/episodes/:episodeId/content/:contentKey/podcast`) podcast(@Req() req: Request, @Param('episodeId') id: string, @Param('contentKey') key: string) { return this.as(req, 'PATIENT', (tx, a) => q.podcastLink(tx, a, id, key, this.d.signPodcast)) }
   @Get(`${API_PREFIX}/episodes/:episodeId/simulation`) simulation(@Req() req: Request, @Param('episodeId') id: string) { return this.as(req, 'PATIENT', async (tx, a) => simulationFor(await q.simulationContext(tx, a, id))) }
   @Get(`${API_PREFIX}/clinician/queue`) queue(@Req() req: Request) { return this.as(req, 'CLINICIAN', q.clinicianQueue) }
   @Get(`${API_PREFIX}/clinician/patients`) patients(@Req() req: Request) { return this.as(req, 'CLINICIAN', q.clinicianPatients) }
@@ -184,9 +189,9 @@ class SystemController {
     if (!found[0]) { this.attempts.fail(keys); throw new ApiError(401, 'LOGIN_FAILED') }
     if (found.length > 1) throw new ApiError(409, 'CONTEXT_SELECTION_REQUIRED')
     this.attempts.clear(keys)
-    const token = await openSession(pool, found[0].id, found[0].tenant_id, found[0].role, now)
+    const token = await openSession(pool, found[0].id, found[0].tenant_id, found[0].role, sessionClock(this.d).now())
     if (client === 'mobile') return { token, role: found[0].role }
-    res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'strict', secure: config.appEnv === 'staging', path: '/', maxAge: SESSION_MS })
+    res.cookie(cookieName(this.d), token, { httpOnly: true, sameSite: 'strict', secure: config.appEnv === 'staging', path: '/', maxAge: SESSION_MS })
     return { csrf: csrfOf(token), role: found[0].role }
   }
   private requireOpen() { if (this.d.config.appEnv === 'production') throw new ApiError(503, 'IDENTITY_PROVIDER_NOT_CONFIGURED') }
@@ -202,12 +207,12 @@ class SystemController {
   }
   @Post(`${API_PREFIX}/auth/invite/complete`) @HttpCode(200) complete(@Body() body: any, @Req() req: Request) {
     const now = this.d.clock.now()
-    return this.guarded(req, () => completeInvite(this.d.pool, now, body ?? {}, (tx, userId, tenantId) => openSession(tx, userId, tenantId, 'PATIENT', now)))
+    return this.guarded(req, () => completeInvite(this.d.pool, now, body ?? {}, (tx, userId, tenantId) => openSession(tx, userId, tenantId, 'PATIENT', sessionClock(this.d).now())))
   }
   @Post(`${API_PREFIX}/auth/logout`) @HttpCode(200) async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const a = await authenticate(this.d, req)
-    await this.d.pool.query('UPDATE sessions SET revoked_at=$2 WHERE id=$1', [a.sessionId, this.d.clock.now()])
-    res.clearCookie(COOKIE, { path: '/' })
+    await this.d.pool.query('UPDATE sessions SET revoked_at=$2 WHERE id=$1', [a.sessionId, sessionClock(this.d).now()])
+    res.clearCookie(cookieName(this.d), { path: '/' })
     return { ok: true }
   }
 }

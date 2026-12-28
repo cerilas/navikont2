@@ -13,7 +13,7 @@ abstract final class Cmd {
   static Command setPreference({required String choice}) => Command('setPreference', '/preferences', {'choice': choice});
   static Command declareSafety({required String text, String? occurredAt}) => Command('declareSafety', '/safety-declarations', {'text': text, 'occurredAt': ?occurredAt});
   static Command createRequest({required String kind, required String text, String? occurredAt}) => Command('createRequest', '/requests', {'kind': kind, 'text': text, 'occurredAt': ?occurredAt});
-  static Command recordExposure({required String contentKey, String? modality}) => Command('recordExposure', '/content-exposures', {'contentKey': contentKey, 'modality': ?modality});
+  static Command recordExposure({required String contentKey, String? modality, int? contentVersion}) => Command('recordExposure', '/content-exposures', {'contentKey': contentKey, 'modality': ?modality, 'contentVersion': ?contentVersion});
   static Command answerUnderstanding({required String itemId, required int selectedIndex}) => Command('answerUnderstanding', '/understanding-responses', {'itemId': itemId, 'selectedIndex': selectedIndex});
   static Command submitSimulation({required List<Map<String, dynamic>> answers}) => Command('submitSimulation', '/simulation-runs', {'answers': answers});
   static Command startDiary({required String purpose}) => Command('startDiary', '/diary-sessions', {'purpose': purpose});

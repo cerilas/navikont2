@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'data/api.dart';
 import 'data/app_model.dart';
@@ -8,6 +9,7 @@ import 'ui/shell.dart';
 /// Set per build with --dart-define. Release builds refuse a missing or non-HTTPS address.
 const apiUrl = String.fromEnvironment('API_URL');
 const isRelease = bool.fromEnvironment('dart.vm.product');
+const presentation = !isRelease && bool.fromEnvironment('PRESENTATION') && apiUrl == 'http://127.0.0.1:4100';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +17,7 @@ void main() {
     runApp(const MaterialApp(home: Scaffold(body: Center(child: Text('Sunucu adresi yapılandırılmamış.')))));
     return;
   }
-  runApp(NavikontApp(AppModel(Api(apiUrl), SecureVault())..start()));
+  runApp(NavikontApp(AppModel(Api(apiUrl), presentation ? MemoryVault() : SecureVault())..start()));
 }
 
 class NavikontApp extends StatefulWidget {
@@ -27,6 +29,30 @@ class NavikontApp extends StatefulWidget {
 
 class _NavikontAppState extends State<NavikontApp> with WidgetsBindingObserver {
   final _navigator = GlobalKey<NavigatorState>();
+  Timer? _presentationTimer;
+  String? _revision;
+  bool _checking = false;
+
+  // The presenter changes dates and synthetic records on a separate screen.
+  // Leave open forms alone; refresh the root when the presenter or doctor acts.
+  Future<void> _checkPresentation() async {
+    final m = widget.model;
+    bool atRoot() => mounted && _navigator.currentState?.canPop() == false &&
+        (m.phase == Phase.ready || m.phase == Phase.noEpisode || m.phase == Phase.unavailable);
+    if (_checking || !atRoot()) return;
+    _checking = true;
+    try {
+      final revision = (await m.api.get('/presentation/revision'))['revision'] as String?;
+      if (revision != null && revision != _revision && atRoot()) {
+        await m.refresh();
+        if (!m.stale && m.phase != Phase.unavailable) _revision = revision;
+      }
+    } on Exception {
+      // A local restart is transient. The normal refresh button remains available.
+    } finally {
+      _checking = false;
+    }
+  }
 
   // an ended session must not leave an open page covering the sign-in screen
   void _onModel() {
@@ -40,10 +66,12 @@ class _NavikontAppState extends State<NavikontApp> with WidgetsBindingObserver {
     super.initState();
     widget.model.addListener(_onModel);
     WidgetsBinding.instance.addObserver(this);
+    if (presentation) _presentationTimer = Timer.periodic(const Duration(seconds: 2), (_) => _checkPresentation());
   }
 
   @override
   void dispose() {
+    _presentationTimer?.cancel();
     widget.model.removeListener(_onModel);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

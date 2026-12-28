@@ -71,8 +71,13 @@ export const createRequest: Handler<'createRequest'> = async (c, b) => {
 export const recordExposure: Handler<'recordExposure'> = async (c, b) => {
   const s = await loadState(c.tx, ep(c))
   requireContent(s, b.contentKey)
-  const v = await one(c.tx, `SELECT id FROM content_versions WHERE content_key=$1 AND status='PUBLISHED'`, [b.contentKey])
+  const v = await one(c.tx, `SELECT id, version, environment, podcast IS NOT NULL AS has_audio FROM content_versions
+    WHERE content_key=$1 AND status='PUBLISHED' AND environment=(SELECT app_env FROM deployment_marker) FOR SHARE`, [b.contentKey])
   if (!v) throw conflict('CONTENT_NOT_PUBLISHED')
+  if (b.contentVersion !== undefined && b.contentVersion !== v.version) throw conflict('CONTENT_VERSION_CHANGED')
+  if (b.modality === 'AUDIO' && v.environment === 'production' && (!v.has_audio || b.contentVersion !== v.version)) {
+    throw conflict('PODCAST_UNAVAILABLE')
+  }
   // text, audio and video are alternatives: any one records the same single exposure
   const x = (await one(c.tx, 'SELECT id FROM content_exposures WHERE episode_id=$1 AND content_version_id=$2', [ep(c), v.id])) ??
     (await insert(c.tx, 'content_exposures', { ...base(c), content_key: b.contentKey, content_version_id: v.id, modality: b.modality, completed_at: c.now }))

@@ -5,6 +5,7 @@ import { API_PREFIX, commands, type CommandName } from '@navikont/contracts'
 import { createPool, migrate, pg, type Pool } from '@navikont/db'
 import { FIXTURE, seed, type Seeded } from '../../../packages/test-fixtures/src/index.ts'
 import { createApp } from '../src/app.ts'
+import type { PodcastSigner } from '../src/podcasts.ts'
 import { understandingItems } from '../../../packages/content-tools/src/content.ts'
 import { tick, type Channel } from '../../worker/src/index.ts'
 
@@ -53,13 +54,13 @@ export class World {
   otpFails = false
   pool!: Pool; owner!: Pool; server!: any; seeded!: Seeded; app!: any
   doctor!: Client; doctor2!: Client; admin!: Client; a!: Client; b!: Client; otherDoctor!: Client; otherPatient!: Client
-  static async create() {
+  static async create(signPodcast?: PodcastSigner) {
     const w = new World(), t = await getTemplate(), name = `w_${randomUUID().slice(0, 8)}`
     await admin((c) => c.query(`CREATE DATABASE ${name} TEMPLATE ${t.name} STRATEGY FILE_COPY`))
     w.seeded = t.seeded
     w.pool = createPool(runtimeUrl(name), 6)
     w.owner = createPool(dbUrl(name), 1)
-    w.app = await createApp({ pool: w.pool, clock: { now: () => new Date(w.now) }, probe: { beforePublish: async () => { if (w.failPublish) throw new Error('synthetic delivery failure') } }, config: { appEnv: 'test', datasetId: 'navikont-v2-test', buildId: 'test', syntheticLoginCode: 'test-code', allowedOrigins: ['http://localhost'] }, otp: { send: async (phone, code, channel) => { if (w.otpFails) throw new Error('synthetic outage'); w.otp.push({ phone, code, channel }) } } })
+    w.app = await createApp({ signPodcast, pool: w.pool, clock: { now: () => new Date(w.now) }, probe: { beforePublish: async () => { if (w.failPublish) throw new Error('synthetic delivery failure') } }, config: { appEnv: 'test', datasetId: 'navikont-v2-test', buildId: 'test', syntheticLoginCode: 'test-code', allowedOrigins: ['http://localhost'] }, otp: { send: async (phone, code, channel) => { if (w.otpFails) throw new Error('synthetic outage'); w.otp.push({ phone, code, channel }) } } })
     await w.app.init()
     w.server = w.app.getHttpServer()
     ;[w.doctor, w.doctor2, w.admin, w.a, w.b, w.otherDoctor, w.otherPatient] = (await Promise.all([FIXTURE.doctor, FIXTURE.doctor2, FIXTURE.admin, FIXTURE.patientA, FIXTURE.patientB, FIXTURE.otherDoctor, FIXTURE.otherPatient].map((s) => w.login(s)))) as [Client, Client, Client, Client, Client, Client, Client]

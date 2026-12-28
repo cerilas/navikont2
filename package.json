@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:unit": "vitest run packages",
     "test:api": "vitest run apps/api",
+    "test:sunum": "playwright test -c scripts/sunum/playwright.config.ts",
     "dev:db": "tsx scripts/dev-db.ts",
     "dev:api": "tsx apps/api/src/main.ts",
     "dev:worker": "tsx apps/worker/src/main.ts",
@@ -26,6 +27,11 @@
     "trace": "tsx scripts/trace.ts",
     "build:web": "pnpm --filter @navikont/doctor-web build && pnpm --filter @navikont/admin-web build",
     "demo": "DEMO_DATA_DIR=.pgdata/demo tsx --env-file-if-exists=.env.local scripts/e2e-stack.ts",
+    "sunum": "tsx scripts/sunum/server.ts",
+    "sunum:medya": "python3 scripts/sunum/lessons.py",
+    "sunum:ios": "python3 scripts/sunum/lessons.py --ios",
+    "podcasts:prepare": "python3 scripts/sunum/lessons.py --export-podcasts",
+    "podcasts:attach": "tsx apps/api/scripts/attach-podcast.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {
