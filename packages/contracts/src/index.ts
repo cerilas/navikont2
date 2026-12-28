@@ -90,7 +90,7 @@ export const queries = [
   { path: '/me/episode', roles: ['PATIENT'], summary: 'Own current episode id' },
   { path: '/episodes/:episodeId/patient-view', roles: ['PATIENT'], summary: 'Authoritative patient state and allowed actions' },
   { path: '/episodes/:episodeId/content/:contentKey', roles: ['PATIENT'], summary: 'Published content only; gate-checked' },
-  { path: '/episodes/:episodeId/content/:contentKey/podcast', roles: ['PATIENT'], summary: 'Short-lived URL, version and SHA-256 for the currently approved recording; gate-checked' },
+  { path: '/episodes/:episodeId/content/:contentKey/podcast', roles: ['PATIENT'], summary: 'Same-origin public WAV path or signed private HTTPS URL, version and SHA-256 for the active lesson; gate-checked' },
   { path: '/episodes/:episodeId/simulation', roles: ['PATIENT'], summary: 'M4 rehearsal nodes with the options accepted for this patient' },
   { path: '/clinician/queue', roles: ['CLINICIAN'], summary: 'Checkpoint queue; time information only' },
   { path: '/clinician/patients', roles: ['CLINICIAN'], summary: 'Own patients' },

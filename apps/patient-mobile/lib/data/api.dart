@@ -56,11 +56,12 @@ class Api {
   Future<Map<String, dynamic>> inviteComplete({required String code, required String challengeId, required String otp, required String password}) => _send('POST', '/auth/invite/complete', body: {'code': code, 'challengeId': challengeId, 'otp': otp, 'password': password});
   Future<void> logout() => _send('POST', '/auth/logout', body: const {});
   Future<Map<String, dynamic>> get(String path) => _send('GET', path);
-  // Only the API receives the patient's token. The storage request uses its own expiring URL.
+  // Neither a public WAV nor a signed private URL receives the patient's token.
   Future<Uint8List> podcast(String episode, String key, int version, String digest, int bytes) async {
     final link = await get('/episodes/$episode/content/$key/podcast');
     if (link['version'] != version || link['sha256'] != digest) throw const ApiException(409, 'CONTENT_VERSION_CHANGED');
-    final uri = Uri.parse(link['url']);
+    final url = link['url'] as String;
+    final uri = url == '/podcasts/$key.wav' ? Uri.parse(baseUrl).resolve(url) : Uri.parse(url);
     if (uri.scheme != 'https' || uri.host.isEmpty || uri.userInfo.isNotEmpty || bytes < 45 || bytes > 16 * 1024 * 1024) {
       throw const ApiException(409, 'PODCAST_UNAVAILABLE');
     }

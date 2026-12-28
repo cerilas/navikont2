@@ -1,4 +1,4 @@
-"""Prepare private, local narration previews. No source text is sent to a TTS service."""
+"""Prepare local previews and export the four public AI narrations."""
 import base64
 import argparse
 import hashlib
@@ -17,6 +17,7 @@ root = Path(__file__).resolve().parents[2]
 spec = root / "docs/spec"
 target = root / "apps/patient-mobile/.dart_tool/lessons.json"
 directory = Path(os.getenv("NAVIKONT_RECORDINGS", root.parent / "Navikont-Seslendirme/Kayitlar"))
+bundle = root / "apps/api/podcasts"
 
 
 def paragraphs(part):
@@ -133,6 +134,7 @@ def main():
     mode.add_argument("--test-ios", action="store_true")
     mode.add_argument("--test-published-ios", action="store_true")
     mode.add_argument("--export-podcasts", action="store_true")
+    mode.add_argument("--bundle-podcasts", action="store_true")
     parser.add_argument("--device", default="iPhone 17 Pro")
     args = parser.parse_args()
     try:
@@ -141,7 +143,7 @@ def main():
         print("Özel kaynaklar yok. Yalnızca mevcut bölüm metinleri kullanılacak.")
         lessons = {}
     files = recordings(lessons)
-    if args.export_podcasts:
+    if args.export_podcasts or args.bundle_podcasts:
         package = {}
         for key, tracks in lessons.items():
             for track in tracks:
@@ -156,9 +158,22 @@ def main():
                 }
         if set(package) != {"M1-D1", "M1-D2", "M1-D3", "M4-CORE"}:
             raise ValueError("Dört doğrulanmış podcast ve altyazı paketi gerekli.")
-        (directory / "podcasts.json").write_text(json.dumps(package, ensure_ascii=False, indent=2))
-        print("Dört podcast için özel yayın dosyası hazır. Yükleme veya yayın yapılmadı.")
+        destination = bundle if args.bundle_podcasts else directory
+        if args.bundle_podcasts:
+            bundle.mkdir(exist_ok=True)
+            for key in package:
+                (bundle / f"{key}.wav").write_bytes((directory / f"{key}.wav").read_bytes())
+        (destination / "podcasts.json").write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n")
+        print(f"Dört podcast ve altyazı doğrulandı: {destination}")
         return
+    # A fresh checkout has the public recordings but not the original authoring documents.
+    if not files and (bundle / "podcasts.json").exists():
+        for key, p in json.loads((bundle / "podcasts.json").read_text()).items():
+            name = f"{key}-{p['sha256'][:12]}.wav"
+            files[name] = bundle / f"{key}.wav"
+            track = {"type": "AUDIO", "title": p["title"], "cues": [{"text": t, "scene": "audio"} for t in p["captions"]],
+                     "recording": {"asset": f"assets/podcasts/{name}", "duration": p["duration"], "starts": p["starts"]}}
+            lessons[key] = [track] + [t for t in lessons.get(key, []) if t["type"] != "AUDIO"]
     data = json.dumps(lessons, ensure_ascii=False).encode()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"LESSON_PREVIEWS": base64.b64encode(zlib.compress(data)).decode()}))
@@ -166,11 +181,11 @@ def main():
     if not (args.ios or args.test_ios or args.test_published_ios):
         return
     mobile = target.parent.parent
-    # Keep the recordings outside the repo. Stage only while building a presentation.
+    # Only presentation and integration builds need copies inside Flutter assets.
     with ExitStack() as cleanup:
         if args.test_published_ios:
-            files = {f"{key}.wav": directory / f"{key}.wav" for key in ("M1-D1", "M1-D2", "M1-D3", "M4-CORE")}
-            files["podcasts.json"] = directory / "podcasts.json"
+            files = {f"{key}.wav": bundle / f"{key}.wav" for key in ("M1-D1", "M1-D2", "M1-D3", "M4-CORE")}
+            files["podcasts.json"] = bundle / "podcasts.json"
         for name, source in files.items():
             asset = mobile / "assets/podcasts" / name
             with asset.open("xb") as dest:

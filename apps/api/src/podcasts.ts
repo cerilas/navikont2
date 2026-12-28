@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
@@ -14,6 +16,47 @@ export function validPodcast(p: Podcast | null): p is Podcast {
     Array.isArray(p.captions) && p.captions.length === p.starts.length && p.captions.every(s =>
       typeof s === 'string' && !!s.trim() && !/\{\{|\bOAB\b|klinisyen/i.test(s)) &&
     p.starts.every((ms, i) => Number.isSafeInteger(ms) && ms < p.duration && (!i || ms > p.starts[i - 1]!))
+}
+
+export const podcastDirectory = join(import.meta.dirname, '../podcasts')
+const manifest = JSON.parse(readFileSync(join(podcastDirectory, 'podcasts.json'), 'utf8'))
+// Staging's original synthetic lessons predate podcast support. Never infer a match by title alone.
+const previewText = new Map([
+  ['M1-D1', 'c0c5bfd771dfb56cc07673dc0bb26dce736862be6234cb02a04645f9658e34f2'],
+  ['M1-D2', 'cdfd6d0aa6dffa60d5fb244fa4b5ebe95063356d1581be32e63b3cda7f540ba1'],
+  ['M1-D3', '562078e3d4556a5bdd2ad56c852072347f1b9b6334b7228b70e23cc73e8634c4'],
+  ['M4-CORE', '3fb9967de22aba750ffe3f0e1e3edb8081841ec476ef909a58dff658571e6ea9'],
+])
+const bundled = new Map<string, Podcast>()
+for (const key of previewText.keys()) {
+  const p = manifest[key]
+  const wav = readFileSync(join(podcastDirectory, `${key}.wav`))
+  if (!validPodcast(p) || wav.length !== p.bytes || createHash('sha256').update(wav).digest('hex') !== p.sha256) {
+    throw new Error(`Invalid public podcast: ${key}`)
+  }
+  bundled.set(key, p)
+}
+
+export function publicPodcastFile(key: string) {
+  return bundled.has(key) ? join(podcastDirectory, `${key}.wav`) : null
+}
+
+export function publicPodcastPath(key: string, digest: string) {
+  return bundled.get(key)?.sha256 === digest ? `/podcasts/${key}.wav` : null
+}
+
+type LessonVersion = {
+  content_key: string; version: number; environment: string; sha256: string; podcast: Podcast | null
+  blockers: string[]; approved_by: string | null; approved_at: Date | null
+}
+
+export function lessonPodcast(v: LessonVersion, privateMedia: boolean): Podcast | null {
+  const key = v.content_key
+  if (v.environment === 'staging' && v.version === 1 && v.blockers.length && !v.podcast && previewText.get(key) === v.sha256) {
+    return bundled.get(key) ?? null
+  }
+  if (v.blockers.length || !v.approved_by || !v.approved_at || !validPodcast(v.podcast)) return null
+  return privateMedia || publicPodcastPath(key, v.podcast.sha256) ? v.podcast : null
 }
 
 // Only the import process has write access. The API needs GetObject on its own environment prefix.

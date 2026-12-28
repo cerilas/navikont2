@@ -292,7 +292,7 @@
     },
     "/api/v1/episodes/{episodeId}/content/{contentKey}/podcast": {
       "get": {
-        "summary": "Short-lived URL, version and SHA-256 for the currently approved recording; gate-checked",
+        "summary": "Same-origin public WAV path or signed private HTTPS URL, version and SHA-256 for the active lesson; gate-checked",
         "x-roles": [
           "PATIENT"
         ],

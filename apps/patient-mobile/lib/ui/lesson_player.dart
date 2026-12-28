@@ -56,7 +56,8 @@ class LessonTrack {
 
   static List<LessonTrack> forLesson(String key, Map<String, dynamic> data) {
     if (data['key'] != key || data['version'] is! int || data['version'] < 1) return [];
-    if (data['syntheticPreview'] == false) {
+    final preview = data['syntheticPreview'] == true && data['version'] == 1;
+    if (data['syntheticPreview'] == false || (preview && data['podcast'] != null)) {
       final p = data['podcast'];
       if (p is! Map<String, dynamic> ||
           p['locale'] != 'tr-TR' ||
@@ -88,7 +89,7 @@ class LessonTrack {
         ], recording: PodcastRecording.fromJson(p, published: true)),
       ];
     }
-    if (data['syntheticPreview'] != true || data['version'] != 1) return [];
+    if (!preview) return [];
     return [
       for (final track in _tracks[key] ?? [])
         LessonTrack(track['title'], track['type'], [

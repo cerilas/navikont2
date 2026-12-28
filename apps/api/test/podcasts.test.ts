@@ -1,9 +1,55 @@
+import { createHash } from 'node:crypto'
+import request from 'supertest'
 import { expect, it } from 'vitest'
-import { podcastStore, validPodcast } from '../src/podcasts.ts'
+import { lessonPodcast, podcastStore, validPodcast } from '../src/podcasts.ts'
 import { Journey, World, ok } from './world.ts'
 
 const podcast = { locale: 'tr-TR', title: 'Örnek', duration: 3000, bytes: 144044, starts: [0, 1100],
   captions: ['Bir.', 'İki.'], sha256: 'a'.repeat(64) } as const
+
+it('serves exactly the four public WAVs and binds previews only to matching staging lessons', async () => {
+  const w = await World.create()
+  try {
+    const lessons = ok(await w.admin.get('/admin/content'))
+    for (const key of ['M1-D1', 'M1-D2', 'M1-D3', 'M4-CORE']) {
+      const v = { ...lessons.find((l: any) => l.content_key === key), environment: 'staging' }
+      const p = lessonPodcast(v, false)!
+      expect(p).toBeTruthy()
+      expect(lessonPodcast({ ...v, environment: 'production' }, false)).toBeNull()
+      expect(lessonPodcast({ ...v, sha256: 'f'.repeat(64) }, false)).toBeNull()
+      expect(lessonPodcast({ ...v, version: 2 }, false)).toBeNull()
+      const approved = { ...v, environment: 'production', blockers: [], approved_by: 'reviewer', approved_at: new Date(), podcast: p }
+      expect(lessonPodcast(approved, false)).toEqual(p)
+      expect(lessonPodcast({ ...approved, approved_by: null }, false)).toBeNull()
+      const audio = await request(w.server).get(`/podcasts/${key}.wav`).responseType('blob').expect(200)
+      expect(audio.headers['content-type']).toContain('audio/wav')
+      expect(audio.body.length).toBe(p.bytes)
+      expect(createHash('sha256').update(audio.body).digest('hex')).toBe(p.sha256)
+    }
+    await request(w.server).get('/podcasts/M4-PFM.wav').expect(404)
+    await request(w.server).get('/podcasts/podcasts.json').expect(404)
+  } finally { await w.close() }
+})
+
+it('delivers the approved bundle through the normal lesson flow with no storage credentials', async () => {
+  const w = await World.create()
+  try {
+    const j = await new Journey(w).open()
+    const url = `/episodes/${j.e}/content/M1-D1`
+    const v = ok(await w.admin.get('/admin/content')).find((l: any) => l.content_key === 'M1-D1')
+    const p = lessonPodcast({ ...v, environment: 'staging' }, false)!
+    const [draft] = await w.sql(`INSERT INTO content_versions(tenant_id, content_key, version, module, title, blocks, source_refs, sha256, status, environment, podcast)
+      SELECT tenant_id, content_key, 2, module, title, blocks, source_refs, $1, 'DRAFT', environment, $2
+      FROM content_versions WHERE id=$3 RETURNING id`, ['c'.repeat(64), p, v.id])
+    const params = { contentId: draft.id }
+    ok(await w.admin.cmd('approveContent', params, { note: 'test', expectedSha256: 'c'.repeat(64) }))
+    ok(await w.admin.cmd('publishContent', params, { environment: 'test' }))
+    expect((await j.p.get(`${url}/podcast`)).body.error).toBe('GATE_CLOSED')
+    await j.eligible()
+    expect(ok(await j.p.get(url))).toMatchObject({ version: 2, podcast: p, syntheticPreview: false })
+    expect(ok(await j.p.get(`${url}/podcast`))).toEqual({ version: 2, sha256: p.sha256, url: '/podcasts/M1-D1.wav' })
+  } finally { await w.close() }
+})
 
 it('delivers only the approved version to an eligible patient, with a short-lived private URL', async () => {
   const store = podcastStore({ APP_ENV: 'test', MEDIA_ENDPOINT: 'https://objects.invalid', MEDIA_BUCKET: 'private',

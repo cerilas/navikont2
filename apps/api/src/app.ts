@@ -14,7 +14,7 @@ import * as admin from './admin.ts'
 import * as q from './queries.ts'
 import { completeInvite, issueInvite, passwordMatches, sendChallenge } from './access.ts'
 import type { OtpSender } from './otp.ts'
-import type { PodcastSigner } from './podcasts.ts'
+import { publicPodcastFile, type PodcastSigner } from './podcasts.ts'
 
 export interface AppConfig { appEnv: 'local' | 'test' | 'staging' | 'production'; datasetId: string; buildId: string; syntheticLoginCode: string | null; allowedOrigins: string[] }
 export interface Deps { pool: Pool; clock: Clock; probe: PublicationProbe; config: AppConfig; otp: OtpSender | null; testSessionClock?: Clock; signPodcast?: PodcastSigner }
@@ -103,6 +103,13 @@ for (const [name, def] of Object.entries(commands)) {
 @Controller()
 class QueryController {
   constructor(@Inject(DEPS) readonly d: Deps) {}
+  @Get('podcasts/:key.wav')
+  recording(@Param('key') key: string, @Res() res: Response) {
+    const file = publicPodcastFile(key)
+    if (!file) throw new ApiError(404, 'NOT_FOUND')
+    res.type('audio/wav').sendFile(file)
+  }
+
   private async as<T>(req: Request, role: Actor['role'] | null, fn: (tx: Tx, a: Actor, now: Date) => Promise<T>): Promise<T> {
     const a = await authenticate(this.d, req)
     const now = this.d.clock.now()

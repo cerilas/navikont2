@@ -3,7 +3,7 @@ import { applicationDay, comparability, diaryProgress, dueBucket, moduleCompleti
 import { ApiError, PLAN_TEACHBACK, activateDuePlan, applicationPeriods, audit, bump, loadState, requireEpisode, requireGate, type Actor, type PlanRow, type State } from './engine.ts'
 import { currentStep, requireContent, sessionEvents, toView } from './patient.ts'
 import { releaseBlockers } from './admin.ts'
-import { validPodcast, type PodcastSigner } from './podcasts.ts'
+import { lessonPodcast, publicPodcastPath, type PodcastSigner } from './podcasts.ts'
 
 /** Exact patient copy of the seven plan-status branches, "Kaynak Ekran Metinleri" row 1989. */
 const PLAN_STATUS = {
@@ -130,21 +130,23 @@ export async function patientContent(tx: Tx, actor: Actor, episodeId: string, ke
   await requireEpisode(tx, actor, episodeId)
   const s = await loadState(tx, episodeId)
   requireContent(s, key)
-  const v = await one(tx, `SELECT content_key, version, title, blocks, blockers, approved_by, approved_at, podcast
+  const v = await one(tx, `SELECT content_key, version, title, blocks, blockers, approved_by, approved_at, podcast, environment, sha256
     FROM content_versions WHERE content_key=$1 AND status='PUBLISHED' AND environment=(SELECT app_env FROM deployment_marker)`, [key])
   if (!v) throw new ApiError(409, 'CONTENT_NOT_PUBLISHED')
   // unresolved template tokens must never reach a patient
   if (/\{\{.*?\}\}/.test(JSON.stringify(v.blocks))) throw new ApiError(409, 'CONTENT_HAS_UNRESOLVED_TOKEN')
-  const podcast = mediaEnabled && !v.blockers.length && v.approved_by && v.approved_at && validPodcast(v.podcast) ? v.podcast : null
+  const podcast = lessonPodcast(v, mediaEnabled)
   return { key: v.content_key, version: v.version, title: v.title, blocks: v.blocks, syntheticPreview: v.blockers.length > 0,
     ...(podcast ? { podcast } : {}) }
 }
 
 export async function podcastLink(tx: Tx, actor: Actor, episodeId: string, key: string, sign?: PodcastSigner) {
   const lesson = await patientContent(tx, actor, episodeId, key, !!sign)
-  if (!sign || !lesson.podcast) throw new ApiError(404, 'PODCAST_UNAVAILABLE')
+  if (!lesson.podcast) throw new ApiError(404, 'PODCAST_UNAVAILABLE')
   const { sha256 } = lesson.podcast
-  return { version: lesson.version, sha256, url: await sign(actor.tenantId, sha256) }
+  const url = publicPodcastPath(key, sha256) ?? await sign?.(actor.tenantId, sha256)
+  if (!url) throw new ApiError(404, 'PODCAST_UNAVAILABLE')
+  return { version: lesson.version, sha256, url }
 }
 
 export async function clinicianQueue(tx: Tx, actor: Actor, now: Date) {

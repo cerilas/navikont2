@@ -3,7 +3,9 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:navikont_patient/data/api.dart';
 import 'package:navikont_patient/ui/common.dart';
 import 'package:navikont_patient/ui/learn.dart';
 import 'package:navikont_patient/ui/lesson_player.dart';
@@ -29,6 +31,8 @@ void main() {
     expect(track.recording!.asset, isNull);
     expect(track.cues.last.text, 'Son.');
     expect(LessonTrack.forLesson('M1-D1', {...lesson, 'syntheticPreview': true}), isEmpty);
+    final preview = LessonTrack.forLesson('M1-D1', {...lesson, 'version': 1, 'syntheticPreview': true});
+    expect(preview.single.recording!.digest, podcast['sha256']);
     expect(
       LessonTrack.forLesson('M1-D1', {
         ...lesson,
@@ -39,6 +43,23 @@ void main() {
       }),
       isEmpty,
     );
+  });
+
+  test('public audio resolves against the API origin without sending a session token', () async {
+    final bytes = Uint8List(128), digest = sha256.convert(bytes).toString();
+    final api = Api(
+      'https://app.invalid',
+      client: MockClient((r) async {
+        if (r.url.path.endsWith('/podcast')) {
+          expect(r.headers['authorization'], 'Bearer t');
+          return json({'url': '/podcasts/M1-D1.wav', 'sha256': digest, 'version': 1});
+        }
+        expect(r.url.toString(), 'https://app.invalid/podcasts/M1-D1.wav');
+        expect(r.headers.containsKey('authorization'), isFalse);
+        return http.Response.bytes(bytes, 200);
+      }),
+    )..token = 't';
+    expect(await api.podcast(episode, 'M1-D1', 1, digest, bytes.length), bytes);
   });
 
   test('published audio requires HTTPS, matching version and exact bytes without passing the bearer to storage', () async {

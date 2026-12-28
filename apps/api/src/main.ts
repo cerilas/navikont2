@@ -22,7 +22,6 @@ const who = (await pool.query(`SELECT rolsuper OR rolbypassrls OR EXISTS (SELECT
 if (who?.privileged && ['staging', 'production'].includes(appEnv)) { console.error('DATABASE_URL must use the restricted runtime login'); process.exit(1) }
 
 const media = podcastStore(process.env)
-if (!media && appEnv === 'production') console.warn('Private media not configured. Podcast delivery is disabled.')
 const app = await createApp({ pool, clock: { now: () => new Date() }, probe: { beforePublish: async () => {} }, config, otp: otpFromEnv(process.env), signPodcast: media?.sign })
 app.enableShutdownHooks()
 const port = Number(process.env.PORT ?? 3000)
